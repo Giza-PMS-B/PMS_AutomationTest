@@ -5,10 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/excution.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/excution.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/ValidationsTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/ValidationsTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,29 +36,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.test.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.test.test.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;TestNG.test.executor&quot;: &quot;Run&quot;,
-    &quot;TestNG.test.test1.executor&quot;: &quot;Run&quot;,
-    &quot;TestNG.testFramework.testcase1.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/GS_GraduationProject/PMS_AutomationTest&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;D:/companies/Giza_Systems_Internship/GRADUATION_PROJECT/PMS_AutomationTest/untitled/src/main/java/com/gizaSystems/Main.java&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.test.executor": "Run",
+    "JUnit.test.test.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "TestNG.test.executor": "Run",
+    "TestNG.test.test1.executor": "Run",
+    "TestNG.testFramework.testcase1.executor": "Run",
+    "TestNG.validations.executor": "Run",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/GS_GraduationProject/PMS_AutomationTest",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "D:/companies/Giza_Systems_Internship/GRADUATION_PROJECT/PMS_AutomationTest/untitled/src/main/java/com/gizaSystems/Main.java",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="TestNG.validations">
     <configuration name="test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GS_AutomationExercise_Task" />
@@ -160,7 +161,7 @@
       <updated>1765908243124</updated>
       <workItem from="1766268328945" duration="1439000" />
       <workItem from="1766269783605" duration="4690000" />
-      <workItem from="1766274630890" duration="208000" />
+      <workItem from="1766274630890" duration="2340000" />
     </task>
     <servers />
   </component>

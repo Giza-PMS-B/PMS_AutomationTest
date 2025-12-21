@@ -11,8 +11,8 @@ public class ValidationsTests {
     @Test
     public void testcase1(){
         System.out.println("test");
-        DriverFactory.InitializeDriver("chrome", true, true);
-        BrowserUtils.navigateToUrl("https://www.facebook.com");
+        DriverFactory.InitializeDriver();
+        BrowserUtils.navigateToUrl(System.getProperty("baseUrl"));
     }
 
     @BeforeMethod
