@@ -5,12 +5,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.gizaSystems</groupId>
-    <artifactId>GS_AutomationExercise_Task</artifactId>
+    <artifactId>PMS_AutomationTest</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -79,6 +79,7 @@
                     <!-- Allure results output directory -->
                     <systemPropertyVariables>
                         <allure.results.directory>target/allure-results</allure.results.directory>
+                        <allure.suite.name>${project.artifactId}</allure.suite.name>
                     </systemPropertyVariables>
 
                     <!-- Enable AspectJ agent -->
@@ -89,6 +90,8 @@
                         <property>
                             <name>listener</name>
                             <value>utils.TestNgListener</value>
+                            <name>listener</name>
+                            <value>utils.AllureReportChangesListener</value>
                         </property>
                     </properties>
                 </configuration>
@@ -100,6 +103,7 @@
                 <artifactId>allure-maven</artifactId>
                 <version>2.16.1</version>
                 <configuration>
+                    <reportDirectory>${project.build.directory}/allure-report</reportDirectory>
                     <reportVersion>2.31.0</reportVersion>
                     <singleFile>true</singleFile>
                 </configuration>
