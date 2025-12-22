@@ -17,13 +17,13 @@ import java.util.Date;
 public class TestNgListener implements ISuiteListener, ITestListener, IInvokedMethodListener {
     @Override
     public void onStart(ISuite suite) {
-        System.out.println("Hello from Giza Systems Interns 2025\n" + "we are starting our excution from here....");
+        System.out.println("Starting Execution");
         PropertiesReader.loadProperties();
     }
 
     @Override
     public void onFinish(ISuite suite) {
-        System.out.println("Execution is finished ... Thank you !.. ");
+        System.out.println("Execution is finished");
         try {
             // Generate report
             String[] generateCmd = { "cmd.exe", "/c", "mvn allure:report" };

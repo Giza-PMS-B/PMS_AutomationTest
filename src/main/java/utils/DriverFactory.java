@@ -15,7 +15,7 @@ public class DriverFactory {
 
     private static WebDriver driver;
 
-    public static void InitializeDriver() {
+    static public void InitializeDriver() {
         InitializeDriver(System.getProperty("browser"), Boolean.parseBoolean(System.getProperty("headless")), Boolean.parseBoolean(System.getProperty("windowMaximize")));
     }
 
@@ -23,7 +23,8 @@ public class DriverFactory {
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("profile.managed_default_content_settings.images", 2); // block images
         prefs.put("profile.managed_default_content_settings.ads", 2);    // block ads
-        switch (browser.toLowerCase().trim()) {
+        String browserNameTrimmed = browser.trim();
+        switch (browserNameTrimmed) {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.setExperimentalOption("prefs", prefs);
