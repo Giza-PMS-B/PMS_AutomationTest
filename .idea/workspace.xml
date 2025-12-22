@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="36wCR9ddeBR2xP7zuSUAzEA3owh" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.test.executor": "Run",
+    "JUnit.test.test.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled.executor": "Run",
+    "TestNG.ReserveParkingSlot.executor": "Run",
+    "TestNG.ValidationsTests.executor": "Run",
+    "TestNG.test.executor": "Run",
+    "TestNG.test.test1.executor": "Run",
+    "TestNG.testFramework.testcase1.executor": "Run",
+    "TestNG.validations.executor": "Run",
+    "git-widget-placeholder": "Basant-addPolygon/parker-Features",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Intellij projects/PMS_AutomationTest/src/test/resources/JsonTestDataFiles",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "D:/companies/Giza_Systems_Internship/GRADUATION_PROJECT/PMS_AutomationTest/untitled/src/main/java/com/gizaSystems/Main.java",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Intellij projects\PMS_AutomationTest\src\test\resources\JsonTestDataFiles" />
+    </key>
+  </component>
+  <component name="RunManager" selected="TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="PMS_AutomationTest" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Frameworktest.testcase1" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="GS_AutomationExercise_Task" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POM.Tests" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.Frameworktest" />
+      <option name="METHOD_NAME" value="testcase1" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ReserveParkingSlot" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="PMS_AutomationTest" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POM.Tests" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.ReserveParkingSlot" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="PMS_AutomationTest" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POM.Tests" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.ReserveParkingSlot" />
+      <option name="METHOD_NAME" value="bookTicketButtonIsDisabledWhenFieldsAreNotFilled" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ValidationsTests" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="PMS_AutomationTest" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POM.Tests" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.ValidationsTests" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="validations" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="GS_AutomationExercise_Task" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POM.Tests" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.validations" />
+      <option name="TEST_OBJECT" value="CLASS" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled" />
+        <item itemvalue="TestNG.ReserveParkingSlot" />
+        <item itemvalue="TestNG.ValidationsTests" />
+        <item itemvalue="TestNG.validations" />
+        <item itemvalue="TestNG.Frameworktest.testcase1" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="" />
+      <created>1765908243124</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1765908243124</updated>
+      <workItem from="1766268328945" duration="1439000" />
+      <workItem from="1766269783605" duration="4690000" />
+      <workItem from="1766274630890" duration="2340000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

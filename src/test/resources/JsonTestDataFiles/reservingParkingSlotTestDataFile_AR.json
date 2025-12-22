@@ -1,0 +1,10 @@
+{
+  "userCanReserveAParkingSlot": {
+    "reserveParkingSlotText": "حجز موقف سيارات",
+    "siteName": "موقف المطار",
+    "plateNumber": "123ADF",
+    "phoneNumber": "0526938578",
+    "hours": "5",
+    "bookingConfirmedText": "تم تأكيد الحجز"
+  }
+}
