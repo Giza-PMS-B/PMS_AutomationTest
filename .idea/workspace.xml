@@ -5,10 +5,31 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure" beforeDir="false" afterPath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure.bat" beforeDir="false" afterPath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/AlertActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/AlertActions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/AllureReportChangesListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/PropertiesReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/PropertiesReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/Validations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/Validations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/WaitUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/WaitUtils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/excution.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/excution.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/AddLeafSiteTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/AddParentSiteTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/SitesData.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,7 +82,7 @@
     &quot;git-widget-placeholder&quot;: &quot;Omar-adminFeature&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/GS_GraduationProject/PMS_AutomationTest&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/omartarek/AutomationRepos/PMS_AutomationTest&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;onboarding.tips.debug.path&quot;: &quot;D:/companies/Giza_Systems_Internship/GRADUATION_PROJECT/PMS_AutomationTest/untitled/src/main/java/com/gizaSystems/Main.java&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
@@ -80,12 +101,6 @@
     </key>
   </component>
   <component name="RunManager" selected="TestNG.US01_addParentSiteTests.validateLanguageSwitcher">
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="PMS_AutomationTest" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="POM.Tests" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="GS_AutomationExercise_Task" />
       <extension name="coverage">
@@ -247,7 +262,6 @@
     <attachedChunks>
       <set>
         <option value="bundled-jdk-30f59d01ecdd-26cb7f24e5b0-intellij.indexing.shared.core-IU-253.29346.138" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.29346.138" />
       </set>
     </attachedChunks>
   </component>
