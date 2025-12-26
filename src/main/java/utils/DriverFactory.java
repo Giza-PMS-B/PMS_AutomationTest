@@ -34,7 +34,6 @@ public class DriverFactory {
 
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
-//                firefoxOptions.setExperimentalOption("prefs", prefs);
                 if (headless) firefoxOptions.addArguments("--headless");
                 driver = new FirefoxDriver(firefoxOptions);
                 break;

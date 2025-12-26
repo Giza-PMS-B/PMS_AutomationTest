@@ -48,7 +48,7 @@ public class Validations {
 
     /* -------------------- REQUIRED FIELD VALIDATIONS -------------------- */
 
-    @Step("Assert on error/warning message equals [{expectedMessage}]")
+    @Step("Assert required field error message equals [{expectedMessage}]")
     public static void assertRequiredFieldError(By locator, String expectedMessage) {
         String actualMessage = ElementActions.getText(locator);
         Assert.assertEquals(ElementActions.getText(locator),expectedMessage,"Required field error message mismatch");
