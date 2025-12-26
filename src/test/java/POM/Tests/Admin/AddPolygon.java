@@ -13,7 +13,7 @@ public class AddPolygon {
     JsonFileManager testData;
 
     @Test(description = "Add Polygon - Admin Can Add Polygon")
-    @Description("This is a full description for the test case: Add Polygon - Admin Can Add Polygon")
+    @Description("Admin adds polygon with unique name and at least 3 coordinate points")
     @Story("Add Polygon")
     public void adminCanAddPolygon() {
         new HomePage()
@@ -21,17 +21,15 @@ public class AddPolygon {
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
-                .leafToggle();
-        new AddSitePage()
+                .leafToggle()
                 .clickAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(testData.getTestData("adminCanAddPolygon.polygonName"),testData.getTestData("adminCanAddPolygon.latitude_1"),testData.getTestData("adminCanAddPolygon.latitude_2"),testData.getTestData("adminCanAddPolygon.latitude_3"),testData.getTestData("adminCanAddPolygon.longitude_1"),testData.getTestData("adminCanAddPolygon.longitude_2"),testData.getTestData("adminCanAddPolygon.longitude_3"));
-        new AddPolygonPage()
+                .fillPolygonForm(testData.getTestData("adminCanAddPolygon.polygonName"), testData.getTestData("adminCanAddPolygon.latitude_1"), testData.getTestData("adminCanAddPolygon.latitude_2"), testData.getTestData("adminCanAddPolygon.latitude_3"), testData.getTestData("adminCanAddPolygon.longitude_1"), testData.getTestData("adminCanAddPolygon.longitude_2"), testData.getTestData("adminCanAddPolygon.longitude_3"))
                 .clickOnSavePolygonButton();
     }
 
     @Test(description = "Add Polygon - Validate That Duplicate points are not allowed in the polygon")
-    @Description("This is a full description for the test case: Add Polygon - Validate That Duplicate points are not allowed in the polygon")
+    @Description("The Latitude And Longitude Of A point Cannot Be The Same As Another Point In One Polygon")
     @Story("Add Polygon")
     public void validateThatDuplicatePointsAreNotAllowedInThePolygon() {
         new HomePage()
@@ -39,13 +37,61 @@ public class AddPolygon {
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
-                .leafToggle();
-        new AddSitePage()
+                .leafToggle()
                 .clickAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.polygonName"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_1"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_2"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_3"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_1"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_2"),testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_3"));
-        new AddPolygonPage()
+                .fillPolygonForm(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.polygonName"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_3"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_3"))
                 .assertOnDuplicatePointsAreNotAllowedInThePolygonText(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.duplicatePointsAreNotAllowedInThePolygonText"));
+    }
+
+    @Test(description = "Add Polygon - Validate Admin Can't Add Polygon With Empty Fields")
+    @Description("Admin Should Fill All Required Fields (Name, Latitude, Longitude), To Be Able To Click Save Button And Add Polygon")
+    @Story("Add Polygon")
+    public void validateThatAdminCannotAddPolygonWithEmptyFields() {
+        new HomePage()
+                .clickOnGetStartedButton();
+        new ParkingTreePage()
+                .clickOnAddChildSiteButton();
+        new AddSitePage()
+                .leafToggle()
+                .clickAddPolygonButton();
+        new AddPolygonPage()
+                .fillPolygonForm(testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.polygonName"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_1"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_2"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_3"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_1"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_2"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_3"))
+                .checkBookTicketButtonIsNotEnabled();
+    }
+
+    @Test(description = "Add Polygon -  Validate That Longitude And Latitude Shows Error When They Are Out Of Range")
+    @Description("The Range Of Longitude Is: -180 to +180\nThe Range Of Latitude Is: -90 to +90 ")
+    @Story("Add Polygon")
+    public void validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange() {
+        new HomePage()
+                .clickOnGetStartedButton();
+        new ParkingTreePage()
+                .clickOnAddChildSiteButton();
+        new AddSitePage()
+                .leafToggle()
+                .clickAddPolygonButton();
+        new AddPolygonPage()
+                .addCoordinates(testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_1"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_2"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_3"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_1"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_2"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_3"))
+                .assertOnLatitudeRangeText(testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitudeRangeText"))
+                .assertOnLongitudeRangeText(testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitudeRangeText"));
+    }
+
+    @Test(description = "Add Polygon -  Validate That Error Message Appears When The Length Of Polygon Name Is Out Of The Range (3-100)")
+    @Description("The Min Length Of Polygon Name Is 3 And Max Is 100")
+    @Story("Add Polygon")
+    public void validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange() {
+        new HomePage()
+                .clickOnGetStartedButton();
+        new ParkingTreePage()
+                .clickOnAddChildSiteButton();
+        new AddSitePage()
+                .leafToggle()
+                .clickAddPolygonButton();
+        new AddPolygonPage()
+                .enterPolygonName(testData.getTestData("validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange.polygonName_lessThanRange"))
+                .enterPolygonName(testData.getTestData("validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange.polygonName_moreThanRange"))
+                .assertOnPolygonNameRangeErrorText(testData.getTestData("validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange.polygonNameRangeErrorMessage"));
     }
 
     @BeforeClass(description = "Initialize Json File Manager")
@@ -64,4 +110,5 @@ public class AddPolygon {
     public void afterMethod() {
         DriverFactory.quitDriver();
     }
+
 }

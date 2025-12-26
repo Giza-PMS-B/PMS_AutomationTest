@@ -17,5 +17,29 @@
     "longitude_2": "30",
     "longitude_3": "30",
     "duplicatePointsAreNotAllowedInThePolygonText": "• Duplicate points are not allowed in the polygon"
+  },
+  "validateThatAdminCannotAddPolygonWithEmptyFields": {
+    "polygonName": "",
+    "latitude_1": " ",
+    "latitude_2": " ",
+    "latitude_3": " ",
+    "longitude_1": " ",
+    "longitude_2": " ",
+    "longitude_3": " "
+  },
+  "validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange": {
+    "latitude_1": "100",
+    "latitude_2": "15",
+    "latitude_3": "15",
+    "longitude_1": "555",
+    "longitude_2": "30",
+    "longitude_3": "30",
+    "latitudeRangeText": "• Range: -90 to +90",
+    "longitudeRangeText": "• Range: -180 to +180"
+  },
+  "validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange": {
+    "polygonName_lessThanRange": "gg",
+    "polygonName_moreThanRange": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "polygonNameRangeErrorMessage": "• The polygon name must contain number of characters in the range 3 to 100 characters"
   }
 }

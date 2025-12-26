@@ -12,25 +12,25 @@ public class ParkingTicketPage {
     private By siteNameText = By.cssSelector("body > app-root > app-ticket-details > div > div > div.ticket-details > div:nth-child(1) > span.detail-label");
     private By plateNumberText = By.cssSelector("body > app-root > app-ticket-details > div > div > div.ticket-details > div:nth-child(1) > span.detail-label");
 
-    @Step("Asserting on {text} text")
+    @Step("Assert on {text} text")
     public ParkingTicketPage assertOnBookingConfirmedText(String text) {
         Assert.assertEquals(ElementActions.getText(bookingConfirmedText), text);
         return this;
     }
 
-    @Step("Asserting on {text} text")
+    @Step("Assert on {text} text")
     public ParkingTicketPage assertOnPlateNumberText(String text) {
         Assert.assertEquals(ElementActions.getText(plateNumberText), text);
         return this;
     }
 
-    @Step("Asserting on {text} text")
+    @Step("Assert on {text} text")
     public ParkingTicketPage assertOnSiteNameText(String text) {
         Assert.assertEquals(ElementActions.getText(siteNameText), text);
         return this;
     }
 
-    @Step("Asserting on {text} text")
+    @Step("Assert on {text} text")
     public ParkingTicketPage assertOnTicketIDText(String text) {
         Assert.assertEquals(ElementActions.getText(ticketIDText), text);
         return this;
