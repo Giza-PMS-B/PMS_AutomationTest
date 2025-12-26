@@ -1,0 +1,15 @@
+{
+  "siteData": {
+    "names": {
+      "validNameEn": "automationTest",
+      "shortNameEn": "ab",
+      "longNameEn": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "nameEnWithDisallowedSpecialCharacter": "automation@test#",
+      "validNameAr": "اوتوميشن تيست",
+      "shortNameAr": "اب",
+      "longNameAr": "تتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتب",
+      "nameArWithDisallowedSpecialCharacter": "اوتوميشن@تيست#",
+      "empty": ""
+    }
+  }
+}
