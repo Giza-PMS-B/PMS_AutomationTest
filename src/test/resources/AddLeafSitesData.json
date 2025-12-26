@@ -1,0 +1,51 @@
+{
+  "siteData": {
+    "names": {
+      "validNameEn": "automationTest",
+      "shortNameEn": "ab",
+      "longNameEn": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "nameEnWithDisallowedSpecialCharacter": "automation@test#",
+      "validNameAr": "اوتوميشن تيست",
+      "shortNameAr": "اب",
+      "longNameAr": "تتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتتب",
+      "nameArWithDisallowedSpecialCharacter": "اوتوميشن@تيست#",
+      "empty": ""
+    },
+    "price": {
+      "valid": "250.75",
+      "moreThanTwoDecimals": "199.999",
+      "outOfRangeLow": "0",
+      "outOfRangeHigh": "1500.50",
+      "empty": "",
+      "nonNumericInput": "nonnumeric"
+    },
+    "numberOfSlots": {
+      "valid": "20",
+      "zero": "0",
+      "outOfRangeLow": "-3",
+      "outOfRangeHigh": "100000",
+      "empty": "",
+      "nonNumericInput": "nonnumeric"
+    },
+    "integrationCode": {
+      "valid": "INT-P5-2025",
+      "tooShort": "IN",
+      "withDisallowedSpecialCharacter": "INT@P5#2025",
+      "arabicInput": "كود",
+      "empty": ""
+    },
+    "polygon": {
+      "name": "Sample Polygon Name",
+      "latitudes": [
+        "37",
+        "34.",
+        "40"
+      ],
+      "longitudes": [
+        "22.",
+        "18.",
+        "74."
+      ]
+    }
+  }
+}

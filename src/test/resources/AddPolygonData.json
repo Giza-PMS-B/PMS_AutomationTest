@@ -1,0 +1,17 @@
+{
+  "polygonData": {
+    "polygon": {
+      "name": "Sample Polygon Name",
+      "latitudes": [
+        "37",
+        "34.",
+        "40"
+      ],
+      "longitudes": [
+        "22.",
+        "18.",
+        "74."
+      ]
+    }
+  }
+}

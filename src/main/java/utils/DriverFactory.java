@@ -1,5 +1,6 @@
 package utils;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -33,7 +34,6 @@ public class DriverFactory {
 
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
-//                firefoxOptions.setExperimentalOption("prefs", prefs);
                 if (headless) firefoxOptions.addArguments("--headless");
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
@@ -57,6 +57,7 @@ public class DriverFactory {
         return driver;
     }
 
+    @Step("Quit the browser")
     public static void quitDriver() {
         driver.quit();
     }
