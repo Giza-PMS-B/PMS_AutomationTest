@@ -9,7 +9,7 @@ pipeline {
         BUILD_IMAGE    = "${IMAGE_NAME}:${BUILD_NUMBER}"
         LATEST_IMAGE   = "${IMAGE_NAME}:latest"
         PREVIOUS_IMAGE = ""
-        // BASE_URL can be set here or in Jenkins pipeline config to override properties file
+        BASE_URL       = ""
     }
 
     stages {
@@ -65,7 +65,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh """
-                  docker build -t ${BUILD_IMAGE} .
+                  docker build --no-cache -t ${BUILD_IMAGE} .
                   docker tag ${BUILD_IMAGE} ${LATEST_IMAGE}
                 """
             }
@@ -81,9 +81,20 @@ pipeline {
 
         stage('Deploy to Docker Swarm') {
             steps {
-                sh """
-                  BASE_URL=${BASE_URL} IMAGE_TAG=${BUILD_IMAGE} docker stack deploy -c docker-compose.yml ${STACK_NAME}
-                """
+                script {
+                    // Build environment variables for docker stack deploy
+                    def envVars = "IMAGE_TAG=${BUILD_IMAGE}"
+                    // Only add BASE_URL if it's set and not empty
+                    if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
+                        envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
+                        echo "Using BASE_URL: ${env.BASE_URL}"
+                    } else {
+                        echo "BASE_URL not set, will use properties file default"
+                    }
+                    sh """
+                      ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
+                    """
+                }
             }
         }
 
@@ -198,9 +209,15 @@ pipeline {
             echo "❌ PMS Automation Test execution failed — rolling back"
             script {
                 if (PREVIOUS_IMAGE?.trim()) {
-                    sh """
-                      BASE_URL=${BASE_URL} IMAGE_TAG=${PREVIOUS_IMAGE} docker stack deploy -c docker-compose.yml ${STACK_NAME}
-                    """
+                    script {
+                        def envVars = "IMAGE_TAG=${PREVIOUS_IMAGE}"
+                        if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
+                            envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
+                        }
+                        sh """
+                          ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
+                        """
+                    }
                 }
             }
         }

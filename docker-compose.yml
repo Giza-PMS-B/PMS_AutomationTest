@@ -9,8 +9,8 @@ services:
       - browser=chrome
       - headless=true
       - windowMaximize=true
-      # baseUrl: Only set if BASE_URL provided, otherwise uses enviroment.properties default
-      - baseUrl=${BASE_URL}
+      # baseUrl: Set from BASE_URL env var if provided, otherwise empty (Dockerfile will use properties file default)
+      - baseUrl=${BASE_URL:-}
       - waitTimeOutSeconds=30
     deploy:
       replicas: 1
@@ -30,4 +30,5 @@ networks:
 volumes:
   test-results:
   test-reports:
+
 
