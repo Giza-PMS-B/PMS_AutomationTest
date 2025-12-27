@@ -50,24 +50,29 @@ RUN apt-get update && \
     xdg-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Google Chrome
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg && \
-    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list && \
-    apt-get update && \
-    apt-get install -y google-chrome-stable && \
-    rm -rf /var/lib/apt/lists/*
-
-# Install ChromeDriver using Chrome for Testing API
-# Selenium 4.x can auto-manage ChromeDriver, but we install it for compatibility
-RUN CHROMEDRIVER_VERSION=$(curl -s "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" | grep -oP '"version": "\K[^"]+' | head -1) && \
-    if [ -z "$CHROMEDRIVER_VERSION" ]; then \
-        CHROMEDRIVER_VERSION="120.0.6099.109"; \
+# Install Chrome and ChromeDriver using Chrome for Testing API
+# This avoids apt repository issues and ensures matching versions
+RUN CHROME_VERSION=$(curl -s "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" | grep -oP '"version": "\K[^"]+' | head -1) && \
+    if [ -z "$CHROME_VERSION" ]; then \
+        CHROME_VERSION="120.0.6099.109"; \
     fi && \
-    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROMEDRIVER_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip && \
+    echo "Installing Chrome version: $CHROME_VERSION" && \
+    # Install Chrome
+    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" -O /tmp/chrome.zip && \
+    unzip -q /tmp/chrome.zip -d /opt/ && \
+    mv /opt/chrome-linux64 /opt/chrome && \
+    ln -s /opt/chrome/chrome /usr/local/bin/google-chrome && \
+    chmod +x /usr/local/bin/google-chrome && \
+    rm /tmp/chrome.zip && \
+    # Install ChromeDriver (matching Chrome version)
+    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip && \
     unzip -q /tmp/chromedriver.zip -d /tmp/ && \
     mv /tmp/chromedriver-linux64/chromedriver /usr/local/bin/chromedriver && \
     chmod +x /usr/local/bin/chromedriver && \
-    rm -rf /tmp/chromedriver.zip /tmp/chromedriver-linux64
+    rm -rf /tmp/chromedriver.zip /tmp/chromedriver-linux64 && \
+    # Verify installations
+    google-chrome --version && \
+    chromedriver --version
 
 # Set ChromeDriver path
 ENV PATH="/usr/local/bin:${PATH}"
@@ -95,4 +100,5 @@ CMD mvn clean test -B \
     -DwindowMaximize=${windowMaximize:-true} \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
     -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30}
+
 
