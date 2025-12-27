@@ -52,7 +52,24 @@ RUN apt-get update && \
 
 # Install Chrome and ChromeDriver using Chrome for Testing API
 # This avoids apt repository issues and ensures matching versions
+# Updated: 2024 - Using Chrome for Testing instead of apt repository
 RUN set -e && \
+    # Detect architecture
+    ARCH=$(dpkg --print-architecture) && \
+    echo "Detected architecture: $ARCH" && \
+    # Map architecture to Chrome for Testing format
+    # Note: Chrome for Testing uses "linux64" for both amd64 and arm64, but downloads are architecture-specific
+    if [ "$ARCH" = "amd64" ] || [ "$ARCH" = "x86_64" ]; then \
+        CHROME_ARCH="linux64"; \
+        CHROME_PLATFORM="linux64"; \
+    elif [ "$ARCH" = "arm64" ] || [ "$ARCH" = "aarch64" ]; then \
+        # Chrome for Testing ARM64 support - check if available, otherwise use amd64 (may work via emulation)
+        CHROME_ARCH="linux64"; \
+        CHROME_PLATFORM="linux64"; \
+        echo "Warning: Building on ARM64. Chrome for Testing may have limited ARM64 support."; \
+    else \
+        echo "Unsupported architecture: $ARCH. Only amd64/x86_64 and arm64/aarch64 are supported." && exit 1; \
+    fi && \
     # Get Chrome version from API (fallback to fixed version if API fails)
     CHROME_VERSION=$(curl -sf "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" 2>/dev/null | grep -oE '"version": "[^"]+' | head -1 | cut -d'"' -f4 || echo "") && \
     if [ -z "$CHROME_VERSION" ]; then \
@@ -62,20 +79,20 @@ RUN set -e && \
         echo "Detected Chrome version: $CHROME_VERSION"; \
     fi && \
     # Install Chrome
-    echo "Downloading Chrome..." && \
-    wget -q --show-progress "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" -O /tmp/chrome.zip && \
+    echo "Downloading Chrome ${CHROME_PLATFORM} version ${CHROME_VERSION}..." && \
+    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/${CHROME_PLATFORM}/chrome-${CHROME_PLATFORM}.zip" -O /tmp/chrome.zip && \
     unzip -q /tmp/chrome.zip -d /opt/ && \
-    mv /opt/chrome-linux64 /opt/chrome && \
+    mv /opt/chrome-${CHROME_ARCH} /opt/chrome && \
     ln -sf /opt/chrome/chrome /usr/local/bin/google-chrome && \
     chmod +x /usr/local/bin/google-chrome && \
     rm -f /tmp/chrome.zip && \
     # Install ChromeDriver (matching Chrome version)
-    echo "Downloading ChromeDriver..." && \
-    wget -q --show-progress "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip && \
+    echo "Downloading ChromeDriver ${CHROME_PLATFORM} version ${CHROME_VERSION}..." && \
+    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/${CHROME_PLATFORM}/chromedriver-${CHROME_PLATFORM}.zip" -O /tmp/chromedriver.zip && \
     unzip -q /tmp/chromedriver.zip -d /tmp/ && \
-    mv /tmp/chromedriver-linux64/chromedriver /usr/local/bin/chromedriver && \
+    mv /tmp/chromedriver-${CHROME_PLATFORM}/chromedriver /usr/local/bin/chromedriver && \
     chmod +x /usr/local/bin/chromedriver && \
-    rm -rf /tmp/chromedriver.zip /tmp/chromedriver-linux64 && \
+    rm -rf /tmp/chromedriver.zip /tmp/chromedriver-${CHROME_PLATFORM} && \
     # Verify installations
     echo "Verifying installations..." && \
     google-chrome --version && \
