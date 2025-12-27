@@ -98,7 +98,7 @@ pipeline {
                   while [ $ELAPSED -lt $MAX_WAIT ]; do
                     SERVICE_STATUS=$(docker service ps ${STACK_NAME}_${SERVICE_NAME} --format "{{.CurrentState}}" --no-trunc | head -1)
                     
-                    if echo "$SERVICE_STATUS" | grep -q 'Complete\|Failed\|Shutdown'; then
+                    if echo "$SERVICE_STATUS" | grep -q "Complete\\|Failed\\|Shutdown"; then
                       echo "Test execution completed with status: $SERVICE_STATUS"
                       break
                     fi
