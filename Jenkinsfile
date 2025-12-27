@@ -2,15 +2,15 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME     = "wagihh/pms-automation-test"
-        STACK_NAME     = "pms-automation"
-        SERVICE_NAME   = "pms-automation-test"
+           IMAGE_NAME     = "wagihh/pms-automation-test"
+           STACK_NAME     = "pms-automation"
+           SERVICE_NAME   = "pms-automation-test"
 
-        BUILD_IMAGE    = "${IMAGE_NAME}:${BUILD_NUMBER}"
-        LATEST_IMAGE   = "${IMAGE_NAME}:latest"
-        PREVIOUS_IMAGE = ""
-        BASE_URL       = "${env.BASE_URL ?: 'http://localhost:8085/'}"
-    }
+           BUILD_IMAGE    = "${IMAGE_NAME}:${BUILD_NUMBER}"
+           LATEST_IMAGE   = "${IMAGE_NAME}:latest"
+           PREVIOUS_IMAGE = ""
+           BASE_URL       = "${BASE_URL:-http://admin-frontend:80/}"
+       }
 
     stages {
 
