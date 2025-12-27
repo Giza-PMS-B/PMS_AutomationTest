@@ -19,7 +19,7 @@ pipeline {
                 // TODO: Update the git URL to your actual repository
                 git(
                     url: 'https://github.com/Giza-PMS-B/PMS_AutomationTest.git',
-                    branch: 'devops2',
+                    branch: 'devops',
                     credentialsId: 'github-pat-wagih'
                 )
             }
@@ -98,7 +98,7 @@ pipeline {
                   while [ $ELAPSED -lt $MAX_WAIT ]; do
                     SERVICE_STATUS=$(docker service ps ${STACK_NAME}_${SERVICE_NAME} --format "{{.CurrentState}}" --no-trunc | head -1)
                     
-                    if echo "$SERVICE_STATUS" | grep -q "Complete\|Failed\|Shutdown"; then
+                    if echo "$SERVICE_STATUS" | grep -qE "Complete|Failed|Shutdown"; then
                       echo "Test execution completed with status: $SERVICE_STATUS"
                       break
                     fi
@@ -137,26 +137,26 @@ pipeline {
                   LOGS=$(docker service logs ${STACK_NAME}_${SERVICE_NAME} --tail 1000 2>&1 || true)
                   
                   # Look for test failure indicators in logs
-                  if echo "$LOGS" | grep -qi "FAILURE\|FAILED\|ERROR\|BUILD FAILURE"; then
+                  if echo "$LOGS" | grep -qiE "FAILURE|FAILED|ERROR|BUILD FAILURE"; then
                     echo "❌ Tests failed based on log analysis"
                     exit 1
                   fi
                   
                   # Check if service completed successfully
-                  if echo "$FINAL_STATE" | grep -q "Complete\|Shutdown"; then
-                    if echo "$EXIT_CODE" | grep -q "non-zero\|error\|Error"; then
+                  if echo "$FINAL_STATE" | grep -qE "Complete|Shutdown"; then
+                    if echo "$EXIT_CODE" | grep -qE "non-zero|error|Error"; then
                       echo "❌ Tests failed with exit code"
                       exit 1
                     else
                       echo "✅ Tests completed successfully"
                     fi
-                  elif echo "$FINAL_STATE" | grep -q "Failed\|Error"; then
+                  elif echo "$FINAL_STATE" | grep -qE "Failed|Error"; then
                     echo "❌ Tests failed"
                     exit 1
                   else
                     echo "⚠️ Unknown test status: $FINAL_STATE"
                     # Check if we can find success indicators
-                    if echo "$LOGS" | grep -qi "BUILD SUCCESS\|Tests run:.*Failures: 0"; then
+                    if echo "$LOGS" | grep -qiE "BUILD SUCCESS|Tests run:.*Failures: 0"; then
                       echo "✅ Tests appear to have passed"
                     else
                       echo "⚠️ Could not determine test status definitively"
@@ -210,4 +210,5 @@ pipeline {
         }
     }
 }
+
 
