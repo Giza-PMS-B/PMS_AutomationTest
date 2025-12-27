@@ -143,20 +143,20 @@ pipeline {
                   fi
                   
                   # Check if service completed successfully
-                  if echo "$FINAL_STATE" | grep -q "Complete\|Shutdown"; then
-                    if echo "$EXIT_CODE" | grep -q "non-zero\|error\|Error"; then
+                  if echo "$FINAL_STATE" | grep -q "Complete\\|Shutdown"; then
+                    if echo "$EXIT_CODE" | grep -q "non-zero\\|error\|Error"; then
                       echo "❌ Tests failed with exit code"
                       exit 1
                     else
                       echo "✅ Tests completed successfully"
                     fi
-                  elif echo "$FINAL_STATE" | grep -q "Failed\|Error"; then
+                  elif echo "$FINAL_STATE" | grep -q "Failed\\|Error"; then
                     echo "❌ Tests failed"
                     exit 1
                   else
                     echo "⚠️ Unknown test status: $FINAL_STATE"
                     # Check if we can find success indicators
-                    if echo "$LOGS" | grep -qi "BUILD SUCCESS\|Tests run:.*Failures: 0"; then
+                    if echo "$LOGS" | grep -qi "BUILD SUCCESS\\|Tests run:.*Failures: 0"; then
                       echo "✅ Tests appear to have passed"
                     else
                       echo "⚠️ Could not determine test status definitively"
