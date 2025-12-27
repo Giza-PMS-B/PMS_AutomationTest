@@ -9,7 +9,7 @@ import utils.DriverFactory;
 import utils.JsonFileManager;
 
 @Feature("Admin Portal – Add Polygon")
-public class AddPolygon {
+public class AddPolygonTest {
     JsonFileManager testData;
 
     @Test(description = "Add Polygon - Admin Can Add Polygon")
@@ -17,12 +17,12 @@ public class AddPolygon {
     @Story("Add Polygon")
     public void adminCanAddPolygon() {
         new HomePage()
-                .clickOnGetStartedButton();
+                .clickOnGetStared();
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
                 .leafToggle()
-                .clickAddPolygonButton();
+                .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .fillPolygonForm(testData.getTestData("adminCanAddPolygon.polygonName"), testData.getTestData("adminCanAddPolygon.latitude_1"), testData.getTestData("adminCanAddPolygon.latitude_2"), testData.getTestData("adminCanAddPolygon.latitude_3"), testData.getTestData("adminCanAddPolygon.longitude_1"), testData.getTestData("adminCanAddPolygon.longitude_2"), testData.getTestData("adminCanAddPolygon.longitude_3"))
                 .clickOnSavePolygonButton();
@@ -33,12 +33,12 @@ public class AddPolygon {
     @Story("Add Polygon")
     public void validateThatDuplicatePointsAreNotAllowedInThePolygon() {
         new HomePage()
-                .clickOnGetStartedButton();
+                .clickOnGetStared();
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
                 .leafToggle()
-                .clickAddPolygonButton();
+                .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .fillPolygonForm(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.polygonName"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_3"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_3"))
                 .assertOnDuplicatePointsAreNotAllowedInThePolygonText(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.duplicatePointsAreNotAllowedInThePolygonText"));
@@ -49,12 +49,12 @@ public class AddPolygon {
     @Story("Add Polygon")
     public void validateThatAdminCannotAddPolygonWithEmptyFields() {
         new HomePage()
-                .clickOnGetStartedButton();
+                .clickOnGetStared();
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
                 .leafToggle()
-                .clickAddPolygonButton();
+                .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .fillPolygonForm(testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.polygonName"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_1"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_2"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.latitude_3"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_1"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_2"), testData.getTestData("validateThatAdminCannotAddPolygonWithEmptyFields.longitude_3"))
                 .checkBookTicketButtonIsNotEnabled();
@@ -65,12 +65,12 @@ public class AddPolygon {
     @Story("Add Polygon")
     public void validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange() {
         new HomePage()
-                .clickOnGetStartedButton();
+                .clickOnGetStared();
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
                 .leafToggle()
-                .clickAddPolygonButton();
+                .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .addCoordinates(testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_1"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_2"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitude_3"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_1"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_2"), testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.longitude_3"))
                 .assertOnLatitudeRangeText(testData.getTestData("validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange.latitudeRangeText"))
@@ -82,12 +82,12 @@ public class AddPolygon {
     @Story("Add Polygon")
     public void validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange() {
         new HomePage()
-                .clickOnGetStartedButton();
+                .clickOnGetStared();
         new ParkingTreePage()
                 .clickOnAddChildSiteButton();
         new AddSitePage()
                 .leafToggle()
-                .clickAddPolygonButton();
+                .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .enterPolygonName(testData.getTestData("validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange.polygonName_lessThanRange"))
                 .enterPolygonName(testData.getTestData("validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange.polygonName_moreThanRange"))
@@ -103,7 +103,7 @@ public class AddPolygon {
     public void setup() {
         DriverFactory.InitializeDriver();
         new HomePage()
-                .navigate();
+                .navigateToHomePage(System.getProperty("adminUrl"));
     }
 
     @AfterMethod

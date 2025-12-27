@@ -1,21 +1,17 @@
 package POM.Tests.Parker;
 
 
-import POM.pages.ParkerLanguage;
 import POM.pages.ParkingTicketPage;
 import POM.pages.ReserveParkingSlotPage;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
-import org.openqa.selenium.WebDriver;
 import org.testng.annotations.*;
 import utils.DriverFactory;
 import utils.JsonFileManager;
 
-import java.time.Duration;
-
 @Feature("Parker Web App –  Reserve Parking Slot")
-public class ReserveParkingSlot {
+public class ReserveParkingSlotTest {
     JsonFileManager testData;
 
     @Test(description = "Reserve Parking Slot - Validate User Can Reserve A Parking Slot")

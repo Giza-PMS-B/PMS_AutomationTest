@@ -65,6 +65,7 @@ public class DriverFactory {
 =======
 package utils;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -80,7 +81,7 @@ public class DriverFactory {
 
     private static WebDriver driver;
 
-    static public void InitializeDriver() {
+    public static void InitializeDriver() {
         InitializeDriver(System.getProperty("browser"), Boolean.parseBoolean(System.getProperty("headless")), Boolean.parseBoolean(System.getProperty("windowMaximize")));
     }
 
@@ -88,8 +89,7 @@ public class DriverFactory {
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("profile.managed_default_content_settings.images", 2); // block images
         prefs.put("profile.managed_default_content_settings.ads", 2);    // block ads
-        String browserNameTrimmed = browser.trim();
-        switch (browserNameTrimmed) {
+        switch (browser.toLowerCase().trim()) {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.setExperimentalOption("prefs", prefs);
@@ -99,7 +99,6 @@ public class DriverFactory {
 
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
-//                firefoxOptions.setExperimentalOption("prefs", prefs);
                 if (headless) firefoxOptions.addArguments("--headless");
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
@@ -123,6 +122,7 @@ public class DriverFactory {
         return driver;
     }
 
+    @Step("Quit the browser")
     public static void quitDriver() {
         driver.quit();
     }
