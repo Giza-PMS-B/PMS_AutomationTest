@@ -52,27 +52,35 @@ RUN apt-get update && \
 
 # Install Chrome and ChromeDriver using Chrome for Testing API
 # This avoids apt repository issues and ensures matching versions
-RUN CHROME_VERSION=$(curl -s "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" | grep -oP '"version": "\K[^"]+' | head -1) && \
+RUN set -e && \
+    # Get Chrome version from API (fallback to fixed version if API fails)
+    CHROME_VERSION=$(curl -sf "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" 2>/dev/null | grep -oE '"version": "[^"]+' | head -1 | cut -d'"' -f4 || echo "") && \
     if [ -z "$CHROME_VERSION" ]; then \
-        CHROME_VERSION="120.0.6099.109"; \
+        CHROME_VERSION="131.0.6778.85"; \
+        echo "Using fallback Chrome version: $CHROME_VERSION"; \
+    else \
+        echo "Detected Chrome version: $CHROME_VERSION"; \
     fi && \
-    echo "Installing Chrome version: $CHROME_VERSION" && \
     # Install Chrome
-    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" -O /tmp/chrome.zip && \
+    echo "Downloading Chrome..." && \
+    wget -q --show-progress "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" -O /tmp/chrome.zip && \
     unzip -q /tmp/chrome.zip -d /opt/ && \
     mv /opt/chrome-linux64 /opt/chrome && \
-    ln -s /opt/chrome/chrome /usr/local/bin/google-chrome && \
+    ln -sf /opt/chrome/chrome /usr/local/bin/google-chrome && \
     chmod +x /usr/local/bin/google-chrome && \
-    rm /tmp/chrome.zip && \
+    rm -f /tmp/chrome.zip && \
     # Install ChromeDriver (matching Chrome version)
-    wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip && \
+    echo "Downloading ChromeDriver..." && \
+    wget -q --show-progress "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" -O /tmp/chromedriver.zip && \
     unzip -q /tmp/chromedriver.zip -d /tmp/ && \
     mv /tmp/chromedriver-linux64/chromedriver /usr/local/bin/chromedriver && \
     chmod +x /usr/local/bin/chromedriver && \
     rm -rf /tmp/chromedriver.zip /tmp/chromedriver-linux64 && \
     # Verify installations
+    echo "Verifying installations..." && \
     google-chrome --version && \
-    chromedriver --version
+    chromedriver --version && \
+    echo "Chrome and ChromeDriver installed successfully"
 
 # Set ChromeDriver path
 ENV PATH="/usr/local/bin:${PATH}"
