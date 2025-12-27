@@ -8,31 +8,38 @@ import utils.ElementActions;
 
 public class ParkingTicketPage {
     private By bookingConfirmedText = By.xpath("//div[@class='ticket-card']/div[@class='ticket-header']/p");
-    private By ticketIDText = By.xpath("//div[@class='ticket-details']/div[@class='detail-row']/span");
-    private By siteNameText = By.cssSelector("body > app-root > app-ticket-details > div > div > div.ticket-details > div:nth-child(1) > span.detail-label");
-    private By plateNumberText = By.cssSelector("body > app-root > app-ticket-details > div > div > div.ticket-details > div:nth-child(1) > span.detail-label");
+    private By ticket_siteNameText = By.xpath("(//div[@class='ticket-details']/div[@class='detail-row']/span[@class='detail-value'])[2]");
+    private By ticket_plateNumberText = By.xpath("(//div[@class='ticket-details']/div[@class='detail-row']/span[@class='detail-value'])[3]");
+    private By ticket_phoneNumberText = By.xpath("(//div[@class='ticket-details']/div[@class='detail-row']/span[@class='detail-value'])[4]");
+    private By ticket_hoursText = By.xpath("(//div[@class='ticket-details']/div[@class='detail-row']/span[@class='detail-value'])[5]");
 
-    @Step("Assert on {text} text")
+    @Step("Assert On Booking Confirmed Text")
     public ParkingTicketPage assertOnBookingConfirmedText(String text) {
         Assert.assertEquals(ElementActions.getText(bookingConfirmedText), text);
         return this;
     }
 
-    @Step("Assert on {text} text")
-    public ParkingTicketPage assertOnPlateNumberText(String text) {
-        Assert.assertEquals(ElementActions.getText(plateNumberText), text);
-        return this;
-    }
-
-    @Step("Assert on {text} text")
+    @Step("Asserting On Ticket Site Name")
     public ParkingTicketPage assertOnSiteNameText(String text) {
-        Assert.assertEquals(ElementActions.getText(siteNameText), text);
+        Assert.assertEquals(ElementActions.getText(ticket_siteNameText), text);
         return this;
     }
 
-    @Step("Assert on {text} text")
-    public ParkingTicketPage assertOnTicketIDText(String text) {
-        Assert.assertEquals(ElementActions.getText(ticketIDText), text);
+    @Step("Assert on Ticket Plate Number")
+    public ParkingTicketPage assertOnPlateNumberText(String text) {
+        Assert.assertEquals(ElementActions.getText(ticket_plateNumberText), text);
+        return this;
+    }
+
+    @Step("Assert on Ticket Phone Number")
+    public ParkingTicketPage assertOnPhoneNumberText(String text) {
+        Assert.assertEquals(ElementActions.getText(ticket_phoneNumberText), text);
+        return this;
+    }
+
+    @Step("Assert on Ticket Parking Hours")
+    public ParkingTicketPage assertOnHoursText(String text) {
+        Assert.assertEquals(ElementActions.getText(ticket_hoursText), text);
         return this;
     }
 

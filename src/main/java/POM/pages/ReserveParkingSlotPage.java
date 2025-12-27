@@ -26,16 +26,16 @@ public class ReserveParkingSlotPage {
         return this;
     }
 
-    @Step("Select Leaf Site {siteName}, Plate Number {plateNumber}, Phone Number {phoneNumber}, Hours {hours}")
+    @Step("Select Leaf Site, Plate Number, Phone Number, Hours")
     public ReserveParkingSlotPage fillReservationForm(String siteName, String plateNumber, String phoneNumber, String hours) {
         ElementActions.selectDropdownByVisibleText(siteNameDropDown, siteName);
         ElementActions.typeText(plateNumberField, plateNumber);
         ElementActions.typeText(phoneNumberField, phoneNumber);
-        ElementActions.typeText(hoursField, hours);
+        ElementActions.clearAndTypeText(hoursField, hours);
         return this;
     }
 
-    @Step("Plate Number {plateNumber}, Phone Number {phoneNumber}, Hours {hours}")
+    @Step("Plate Number, Phone Number, Hours")
     public ReserveParkingSlotPage leaveReservationFormEmpty(String plateNumber, String phoneNumber, String hours) {
         ElementActions.typeText(plateNumberField, plateNumber);
         ElementActions.typeText(phoneNumberField, phoneNumber);
@@ -43,7 +43,7 @@ public class ReserveParkingSlotPage {
         return this;
     }
 
-    @Step("Select Leaf Site {siteName}")
+    @Step("Select Leaf Site")
     public ReserveParkingSlotPage selectLeafSite(String siteName) {
         ElementActions.selectDropdownByVisibleText(siteNameDropDown, siteName);
         return this;
@@ -61,7 +61,7 @@ public class ReserveParkingSlotPage {
         return this;
     }
 
-    @Step("Asserting on {text} text")
+    @Step("Assert On Reserve Parking Slot Text")
     public ReserveParkingSlotPage assertOnReserveParkingSlotText(String text) {
         Assert.assertEquals(ElementActions.getText(reserveParkingSlotText), text);
         return this;

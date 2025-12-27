@@ -6,10 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTicketPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTicketPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/addPolygonTestDataFile_EN.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/addPolygonTestDataFile_EN.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Parker/ReserveParkingSlot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Parker/ReserveParkingSlot.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_EN.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_EN.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -206,10 +207,18 @@
       <workItem from="1766659271543" duration="1517000" />
       <workItem from="1766756542015" duration="8414000" />
       <workItem from="1766767023959" duration="11856000" />
+      <workItem from="1766841843354" duration="9061000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:junit:junit" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="dependencySupport" implementationName="java:org.testng:testng" />
+    <option featureType="dependencySupport" implementationName="java:org.seleniumhq.selenium:selenium-java" />
+    <option featureType="dependencySupport" implementationName="java:io.qameta.allure:allure-java-commons" />
   </component>
 </project>

@@ -1,20 +1,17 @@
-{
-  "userCanReserveAParkingSlot": {
-    "reserveParkingSlotText": "Reserve Parking Slot",
+{"reserveParkingSlotText": "Reserve Parking Slot",
+  "parkingSlotReservation": {
     "siteName": "the",
     "plateNumber": "123ADF",
-    "phoneNumber": "0526938578",
-    "hours": "5",
+    "phoneNumber": "0533333333",
+    "hours": "12",
     "bookingConfirmedText": "Booking Confirmed"
   },
   "bookTicketButtonIsDisabledWhenFieldsAreNotFilled": {
-    "reserveParkingSlotText": "Reserve Parking Slot",
     "plateNumber": " ",
     "phoneNumber": " ",
     "hours": " "
   },
   "userIsAbleToSelectALeafSite": {
-    "reserveParkingSlotText": "Reserve Parking Slot",
     "siteName": "the"
   }
 }
