@@ -137,7 +137,7 @@ pipeline {
                   LOGS=$(docker service logs ${STACK_NAME}_${SERVICE_NAME} --tail 1000 2>&1 || true)
                   
                   # Look for test failure indicators in logs
-                  if echo "$LOGS" | grep -qi "FAILURE\|FAILED\|ERROR\|BUILD FAILURE"; then
+                  if echo "$LOGS" | grep -qi "FAILURE\\|FAILED\\|ERROR\\|BUILD FAILURE"; then
                     echo "❌ Tests failed based on log analysis"
                     exit 1
                   fi
