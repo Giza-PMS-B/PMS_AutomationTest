@@ -50,10 +50,14 @@ RUN apt-get update && \
     xdg-utils \
     && rm -rf /var/lib/apt/lists/*
 
+# Cache busting - change this value to force rebuild of Chrome installation
+ARG CACHE_BUST=2024-01-15-v2
+
 # Install Chrome and ChromeDriver using Chrome for Testing API
 # This avoids apt repository issues and ensures matching versions
 # Updated: 2024 - Using Chrome for Testing instead of apt repository
-RUN set -e && \
+RUN echo "Cache bust: ${CACHE_BUST}" && \
+    set -e && \
     # Detect architecture
     ARCH=$(dpkg --print-architecture) && \
     echo "Detected architecture: $ARCH" && \
@@ -82,7 +86,7 @@ RUN set -e && \
     echo "Downloading Chrome ${CHROME_PLATFORM} version ${CHROME_VERSION}..." && \
     wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/${CHROME_PLATFORM}/chrome-${CHROME_PLATFORM}.zip" -O /tmp/chrome.zip && \
     unzip -q /tmp/chrome.zip -d /opt/ && \
-    mv /opt/chrome-${CHROME_ARCH} /opt/chrome && \
+    mv /opt/chrome-${CHROME_PLATFORM} /opt/chrome && \
     ln -sf /opt/chrome/chrome /usr/local/bin/google-chrome && \
     chmod +x /usr/local/bin/google-chrome && \
     rm -f /tmp/chrome.zip && \
