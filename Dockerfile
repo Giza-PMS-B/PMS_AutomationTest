@@ -123,11 +123,15 @@ WORKDIR /app
 
 # Run tests with Maven, using environment variables for configuration
 # baseUrl defaults to value in enviroment.properties if not provided via environment variable
+# Copy results to volume mounts after tests complete
 CMD mvn clean test -B \
     -Dbrowser=${browser:-chrome} \
     -Dheadless=${headless:-true} \
     -DwindowMaximize=${windowMaximize:-true} \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
-    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30}
+    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30} && \
+    mkdir -p /app/reports && \
+    cp -r /app/target/allure-results /app/reports/ 2>/dev/null || true && \
+    cp -r /app/target/allure-report /app/reports/ 2>/dev/null || true
 
 

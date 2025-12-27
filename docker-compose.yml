@@ -17,8 +17,9 @@ services:
       restart_policy:
         condition: none
     volumes:
-      - test-results:/app/target/allure-results
-      - test-reports:/app/target/allure-report
+      # Mount to separate paths to avoid Maven clean issues
+      - test-results:/app/reports/allure-results
+      - test-reports:/app/reports/allure-report
     # Add labels for easier service identification
     labels:
       - "com.docker.stack.namespace=${STACK_NAME:-pms-automation}"
