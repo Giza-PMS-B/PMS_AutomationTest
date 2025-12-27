@@ -144,7 +144,7 @@ pipeline {
                   
                   # Check if service completed successfully
                   if echo "$FINAL_STATE" | grep -q "Complete\\|Shutdown"; then
-                    if echo "$EXIT_CODE" | grep -q "non-zero\\|error\|Error"; then
+                    if echo "$EXIT_CODE" | grep -q "non-zero\\|error\\|Error"; then
                       echo "❌ Tests failed with exit code"
                       exit 1
                     else
