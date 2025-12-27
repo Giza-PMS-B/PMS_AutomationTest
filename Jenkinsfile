@@ -9,7 +9,7 @@ pipeline {
         BUILD_IMAGE    = "${IMAGE_NAME}:${BUILD_NUMBER}"
         LATEST_IMAGE   = "${IMAGE_NAME}:latest"
         PREVIOUS_IMAGE = ""
-        BASE_URL       = "${BASE_URL:-http://localhost:8085/}"
+        BASE_URL       = "${env.BASE_URL ?: 'http://localhost:8085/'}"
     }
 
     stages {
