@@ -20,7 +20,7 @@ pipeline {
                 git(
                     url: 'https://github.com/Giza-PMS-B/PMS_AutomationTest',
                     branch: 'devops',
-                    credentialsId: 'github-pat-wagih'
+                    credentialsId: 'swarm-id'
                 )
             }
         }
