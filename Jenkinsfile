@@ -71,14 +71,6 @@ pipeline {
             }
         }
 
-        stage('Ensure Network Exists') {
-            steps {
-                sh '''
-                  docker network create --driver overlay pms-net 2>/dev/null || true
-                '''
-            }
-        }
-
         stage('Deploy to Docker Swarm') {
             steps {
                 script {
@@ -95,6 +87,26 @@ pipeline {
                       ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
                     """
                 }
+            }
+        }
+
+        stage('Verify Service is Running') {
+            steps {
+                sh """
+                  SERVICE="${STACK_NAME}_${SERVICE_NAME}"
+                  for i in {1..60}; do
+                    RUNNING=\$(docker service inspect \${SERVICE} --format '{{.ServiceStatus.RunningTasks}}' 2>/dev/null || echo "0")
+                    if [ "\${RUNNING}" -ge "1" ]; then
+                      echo "✅ Service \${SERVICE} is running"
+                      exit 0
+                    fi
+                    echo "Waiting for service... (\${i}/30)"
+                    sleep 2
+                  done
+                  echo "❌ Service \${SERVICE} failed to start"
+                  docker service ps \${SERVICE} --no-trunc
+                  exit 1
+                """
             }
         }
 
