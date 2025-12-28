@@ -9,8 +9,56 @@ SERVICE_NAME=${2:-pms-automation-test}
 # Create reports directory
 mkdir -p test-reports
 
-# Find the container that ran the tests
-CONTAINER_ID=$(docker ps -a --filter "name=${STACK_NAME}_${SERVICE_NAME}" --format "{{.ID}}" | head -1)
+# Find the container that ran the tests from Docker Swarm service
+SERVICE_FULL_NAME="${STACK_NAME}_${SERVICE_NAME}"
+CONTAINER_ID_FILE="/tmp/${SERVICE_FULL_NAME}_container_id.txt"
+
+echo "Finding container for service: ${SERVICE_FULL_NAME}"
+
+CONTAINER_ID=""
+
+# Method 1: Try to read container ID from file saved by wait script
+if [ -f "$CONTAINER_ID_FILE" ]; then
+  SAVED_CONTAINER_ID=$(cat "$CONTAINER_ID_FILE" 2>/dev/null | tr -d '\n' | tr -d ' ')
+  if [ -n "$SAVED_CONTAINER_ID" ]; then
+    # Verify the container still exists
+    if docker ps -a --format "{{.ID}}" | grep -q "^${SAVED_CONTAINER_ID}$"; then
+      CONTAINER_ID="$SAVED_CONTAINER_ID"
+      echo "Using saved container ID: $CONTAINER_ID"
+    fi
+  fi
+fi
+
+# Method 2: Get container ID from service task inspection
+if [ -z "$CONTAINER_ID" ]; then
+  echo "Trying to find container from service tasks..."
+  TASK_ID=$(docker service ps ${SERVICE_FULL_NAME} --format "{{.ID}}" --no-trunc | head -1)
+  
+  if [ -n "$TASK_ID" ]; then
+    echo "Found task ID: ${TASK_ID}"
+    
+    # Try to get container ID from task labels
+    CONTAINER_ID=$(docker ps -a --filter "label=com.docker.swarm.task.id=${TASK_ID}" --format "{{.ID}}" | head -1)
+    
+    # Find by service name pattern (Docker Swarm format: stack_service.slot.random)
+    if [ -z "$CONTAINER_ID" ]; then
+      echo "Trying to find container by name pattern..."
+      CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1)
+    fi
+  fi
+fi
+
+# Method 3: Find any stopped container with the service name
+if [ -z "$CONTAINER_ID" ]; then
+  echo "Trying to find any stopped container with service name..."
+  CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}\t{{.Status}}" | grep -E "Exited|Stopped|Complete" | head -1 | cut -f1)
+fi
+
+# Method 4: Last resort - try to find any container with the service name
+if [ -z "$CONTAINER_ID" ]; then
+  echo "Trying last resort method - finding any container with service name..."
+  CONTAINER_ID=$(docker ps -a --format "{{.ID}}\t{{.Names}}" | grep "${SERVICE_FULL_NAME}" | head -1 | cut -f1)
+fi
 
 if [ -n "$CONTAINER_ID" ]; then
   echo "Found container: $CONTAINER_ID"
@@ -50,8 +98,57 @@ if [ -n "$CONTAINER_ID" ]; then
   echo "  ls -la"
   echo "═══════════════════════════════════════════════════════════════"
 else
-  echo "⚠️ Container not found. Reports may be in Docker volumes."
-  echo "Use: docker volume inspect ${STACK_NAME}_test-results"
+  echo "⚠️ Container not found. Attempting to extract from Docker volumes..."
+  
+  # Try to extract from volumes using a temporary container
+  VOLUME_TEST_RESULTS="${STACK_NAME}_test-results"
+  VOLUME_TEST_REPORTS="${STACK_NAME}_test-reports"
+  
+  # Check if volumes exist
+  if docker volume ls --format "{{.Name}}" | grep -q "^${VOLUME_TEST_RESULTS}$"; then
+    echo "Found volume: ${VOLUME_TEST_RESULTS}"
+    # Create a temporary container to access the volume
+    TEMP_CONTAINER="temp-extract-$(date +%s)"
+    docker run --rm \
+      -v "${VOLUME_TEST_RESULTS}:/source" \
+      -v "$(pwd)/test-reports:/dest" \
+      alpine sh -c "cp -r /source/* /dest/ 2>/dev/null || true" 2>/dev/null && \
+      echo "✅ Extracted reports from volume: ${VOLUME_TEST_RESULTS}" || \
+      echo "⚠️ Could not extract from volume: ${VOLUME_TEST_RESULTS}"
+  fi
+  
+  if docker volume ls --format "{{.Name}}" | grep -q "^${VOLUME_TEST_REPORTS}$"; then
+    echo "Found volume: ${VOLUME_TEST_REPORTS}"
+    TEMP_CONTAINER="temp-extract-$(date +%s)"
+    docker run --rm \
+      -v "${VOLUME_TEST_REPORTS}:/source" \
+      -v "$(pwd)/test-reports:/dest" \
+      alpine sh -c "cp -r /source/* /dest/ 2>/dev/null || true" 2>/dev/null && \
+      echo "✅ Extracted reports from volume: ${VOLUME_TEST_REPORTS}" || \
+      echo "⚠️ Could not extract from volume: ${VOLUME_TEST_REPORTS}"
+  fi
+  
+  # List available volumes for debugging
+  echo ""
+  echo "Available volumes:"
+  docker volume ls --filter "name=${STACK_NAME}" --format "{{.Name}}" || echo "No volumes found"
+  echo ""
+  echo "To manually inspect volumes:"
+  echo "  docker volume inspect ${VOLUME_TEST_RESULTS}"
+  echo "  docker volume inspect ${VOLUME_TEST_REPORTS}"
 fi
+
+# Final check - list what was extracted
+echo ""
+echo "═══════════════════════════════════════════════════════════════"
+echo "📁 EXTRACTED TEST REPORTS:"
+echo "═══════════════════════════════════════════════════════════════"
+if [ -d "./test-reports" ] && [ "$(ls -A ./test-reports 2>/dev/null)" ]; then
+  echo "✅ Reports found:"
+  ls -la ./test-reports/
+else
+  echo "⚠️ No reports were extracted"
+fi
+echo "═══════════════════════════════════════════════════════════════"
 
 
