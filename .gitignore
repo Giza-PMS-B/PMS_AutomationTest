@@ -35,7 +35,7 @@ build/
 ### VS Code ###
 .vscode/
 
-### .idea and .allure ###
+### .idea and  ###
 .idea
 
 ### Mac OS ###
