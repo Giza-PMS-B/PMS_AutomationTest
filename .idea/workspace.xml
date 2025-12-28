@@ -5,18 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygonTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Parker/ReserveParkingSlot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Parker/ReserveParkingSlotTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/ValidationsTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygonTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygonTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -214,6 +209,8 @@
       <workItem from="1766756542015" duration="8414000" />
       <workItem from="1766767023959" duration="11856000" />
       <workItem from="1766841843354" duration="10140000" />
+      <workItem from="1766921996870" duration="1365000" />
+      <workItem from="1766923485098" duration="1076000" />
     </task>
     <servers />
   </component>

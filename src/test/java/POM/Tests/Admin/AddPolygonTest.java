@@ -19,7 +19,7 @@ public class AddPolygonTest {
         new HomePage()
                 .clickOnGetStared();
         new ParkingTreePage()
-                .clickOnAddChildSiteButton();
+                .clickOnAddParentSiteButton();
         new AddSitePage()
                 .leafToggle()
                 .clickOnAddPolygonButton();
@@ -35,7 +35,7 @@ public class AddPolygonTest {
         new HomePage()
                 .clickOnGetStared();
         new ParkingTreePage()
-                .clickOnAddChildSiteButton();
+                .clickOnAddParentSiteButton();
         new AddSitePage()
                 .leafToggle()
                 .clickOnAddPolygonButton();
@@ -51,7 +51,7 @@ public class AddPolygonTest {
         new HomePage()
                 .clickOnGetStared();
         new ParkingTreePage()
-                .clickOnAddChildSiteButton();
+                .clickOnAddParentSiteButton();
         new AddSitePage()
                 .leafToggle()
                 .clickOnAddPolygonButton();
@@ -67,7 +67,7 @@ public class AddPolygonTest {
         new HomePage()
                 .clickOnGetStared();
         new ParkingTreePage()
-                .clickOnAddChildSiteButton();
+                .clickOnAddParentSiteButton();
         new AddSitePage()
                 .leafToggle()
                 .clickOnAddPolygonButton();
@@ -84,7 +84,7 @@ public class AddPolygonTest {
         new HomePage()
                 .clickOnGetStared();
         new ParkingTreePage()
-                .clickOnAddChildSiteButton();
+                .clickOnAddParentSiteButton();
         new AddSitePage()
                 .leafToggle()
                 .clickOnAddPolygonButton();

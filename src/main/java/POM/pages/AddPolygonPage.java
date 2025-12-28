@@ -4,6 +4,7 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import utils.ElementActions;
+import utils.Validations;
 
 public class AddPolygonPage {
     private By polygonNameField = By.id("polygonName");
@@ -18,6 +19,8 @@ public class AddPolygonPage {
     private By latitudeRangeText = By.xpath("//div[@class='coordinate-input-group']/input[@formcontrolname='latitude']/following-sibling::div[@class='coordinate-error']/div");
     private By longitudeRangeText = By.xpath("//div[@class='coordinate-input-group']/input[@formcontrolname='longitude']/following-sibling::div[@class='coordinate-error']/div");
     private By polygonNameRange_ErrorText = By.xpath("//div[@class='error-message']/div");
+    private By SuccessMessageLocator = By.xpath("//div[@class='success-message']");
+
 
     @Step("Fill Polygon Form")
     public AddPolygonPage fillPolygonForm(String polygonName, String latitude_1, String latitude_2, String latitude_3, String longitude_1, String longitude_2, String longitude_3) {
@@ -76,6 +79,13 @@ public class AddPolygonPage {
     @Step("Assert on Polygon Name Range Error Message")
     public AddPolygonPage assertOnPolygonNameRangeErrorText(String text) {
         Assert.assertEquals(ElementActions.getText(polygonNameRange_ErrorText), text);
+        return this;
+    }
+
+    @Step("Adding Polygon Success Message [message={message}]")
+    public AddPolygonPage assertOnAddPolygonSuccessMessage(String message)
+    {
+        Validations.assertTextEquals(SuccessMessageLocator, message);
         return this;
     }
 
