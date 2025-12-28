@@ -121,6 +121,9 @@ pipeline {
                     def vncDisplay = params.VNC_DISPLAY ?: ':1'
                     def displayNum = vncDisplay.replace(':', '')
                     
+                    // Store the actual display used (may change if alternative display is used)
+                    def actualDisplay = vncDisplay
+                    
                     sh """
                         set -e
                         echo "═══════════════════════════════════════════════════════════════"
@@ -168,65 +171,107 @@ pipeline {
                           return 1  # Display is not active
                         }
                         
-                        # Check if display is actually running
-                        if check_display_active "\${DISPLAY_NUM}"; then
-                          echo "✅ Display \${VNC_DISPLAY} is already active (X11/VNC server running)"
-                        else
-                          echo "🚀 Starting VNC server on \${VNC_DISPLAY}..."
+                        # Function to try starting VNC on a display
+                        try_start_vnc() {
+                          local display=\$1
+                          local num=\$(echo \$display | tr -d ':')
                           
-                          # Clean up stale lock files if display is not actually in use
-                          echo "Cleaning up stale lock files for display \${DISPLAY_NUM}..."
-                          rm -f "/tmp/.X\${DISPLAY_NUM}-lock" 2>/dev/null || true
-                          # Only remove socket if it's not in use
-                          if [ -S "/tmp/.X11-unix/X\${DISPLAY_NUM}" ]; then
-                            if ! check_display_active "\${DISPLAY_NUM}"; then
-                              echo "Removing stale socket file..."
-                              rm -f "/tmp/.X11-unix/X\${DISPLAY_NUM}" 2>/dev/null || true
+                          echo "Attempting to start VNC on \${display}..."
+                          
+                          # Aggressively clean up lock files (with sudo if needed)
+                          echo "Cleaning up lock files for display \${num}..."
+                          # Try without sudo first
+                          rm -f "/tmp/.X\${num}-lock" 2>/dev/null || true
+                          rm -f "/tmp/.X11-unix/X\${num}" 2>/dev/null || true
+                          
+                          # If files still exist and we have sudo, try with sudo
+                          if [ -f "/tmp/.X\${num}-lock" ] || [ -S "/tmp/.X11-unix/X\${num}" ]; then
+                            if sudo -n true 2>/dev/null; then
+                              echo "Removing lock files with sudo..."
+                              sudo rm -f "/tmp/.X\${num}-lock" 2>/dev/null || true
+                              sudo rm -f "/tmp/.X11-unix/X\${num}" 2>/dev/null || true
                             else
-                              echo "Socket file is in use, keeping it"
+                              echo "⚠️  Lock files exist but sudo not available - may need manual cleanup"
                             fi
                           fi
                           
-                          # Try to kill any existing VNC on this display (ignore errors)
-                          echo "Attempting to stop any existing VNC server on \${VNC_DISPLAY}..."
-                          vncserver -kill \${VNC_DISPLAY} 2>/dev/null || true
+                          # Try to kill any existing VNC
+                          vncserver -kill \${display} 2>/dev/null || true
+                          sleep 1
                           
-                          # Wait a moment for cleanup
-                          sleep 2
-                          
-                          # Start VNC server (capture output to handle warnings)
-                          echo "Starting VNC server..."
-                          VNC_OUTPUT=\$(vncserver \${VNC_DISPLAY} -geometry 1920x1080 -depth 24 -localhost no 2>&1)
+                          # Start VNC server
+                          VNC_OUTPUT=\$(vncserver \${display} -geometry 1920x1080 -depth 24 -localhost no 2>&1)
                           VNC_EXIT_CODE=\$?
                           
-                          if [ \$VNC_EXIT_CODE -eq 0 ]; then
-                            echo "✅ VNC server started successfully"
+                          # Wait and check if it's actually running
+                          sleep 2
+                          if check_display_active "\${num}"; then
+                            return 0  # Success
                           else
-                            echo "⚠️  VNC server start returned exit code: \${VNC_EXIT_CODE}"
-                            echo "Output: \${VNC_OUTPUT}"
-                            echo "Checking if display is now active..."
-                            sleep 2
-                            if check_display_active "\${DISPLAY_NUM}"; then
-                              echo "✅ Display \${VNC_DISPLAY} is now active (VNC server is running despite error)"
-                            else
-                              echo "❌ ERROR: Failed to start VNC server and display is not active"
+                            return 1  # Failed
+                          fi
+                        }
+                        
+                        # Check if display is already active
+                        if check_display_active "\${DISPLAY_NUM}"; then
+                          echo "✅ Display \${VNC_DISPLAY} is already active (X11/VNC server running)"
+                          echo "Using existing display for Chrome visibility"
+                        else
+                          echo "🚀 Starting VNC server on \${VNC_DISPLAY}..."
+                          
+                          # Try to start VNC on the requested display
+                          if try_start_vnc "\${VNC_DISPLAY}"; then
+                            echo "✅ VNC server started successfully on \${VNC_DISPLAY}"
+                          else
+                            echo "⚠️  Failed to start VNC on \${VNC_DISPLAY}, trying alternative displays..."
+                            
+                            # Try alternative displays (:2, :3, :4)
+                            VNC_STARTED=false
+                            for alt_display in ":2" ":3" ":4"; do
+                              alt_num=\$(echo \$alt_display | tr -d ':')
+                              if ! check_display_active "\${alt_num}"; then
+                                echo "Trying display \${alt_display}..."
+                                if try_start_vnc "\${alt_display}"; then
+                                  echo "✅ VNC server started successfully on \${alt_display}"
+                                  echo "⚠️  NOTE: Using display \${alt_display} instead of \${VNC_DISPLAY}"
+                                  echo "⚠️  Update DISPLAY environment variable to \${alt_display}"
+                                  # Update the display number for later use
+                                  DISPLAY_NUM=\${alt_num}
+                                  VNC_DISPLAY=\${alt_display}
+                                  # Export for use in Docker
+                                  export DISPLAY=\${alt_display}
+                                  VNC_STARTED=true
+                                  break
+                                fi
+                              fi
+                            done
+                            
+                            if [ "\${VNC_STARTED}" = "false" ]; then
+                              echo "❌ ERROR: Failed to start VNC server on any display"
                               echo ""
                               echo "Troubleshooting:"
-                              echo "  1. Check if another X11 server is using display \${VNC_DISPLAY}"
-                              echo "  2. Manually clean lock files (requires sudo if owned by another user):"
-                              echo "     sudo rm -f /tmp/.X\${DISPLAY_NUM}-lock /tmp/.X11-unix/X\${DISPLAY_NUM}"
-                              echo "  3. Try a different display number (e.g., :2, :3)"
-                              echo "  4. Check VNC server logs for details"
+                              echo "  1. Check if X11 servers are using all displays"
+                              echo "  2. Manually clean lock files:"
+                              echo "     sudo rm -f /tmp/.X*-lock /tmp/.X11-unix/X*"
+                              echo "  3. Manually start VNC:"
+                              echo "     vncserver :1 -geometry 1920x1080 -depth 24 -localhost no"
+                              echo "  4. Or use existing X11 display if available"
                               exit 1
                             fi
                           fi
                         fi
                         
-                        # Verify VNC is running
+                        # Verify VNC is running and export DISPLAY
                         sleep 2
                         if check_display_active "\${DISPLAY_NUM}"; then
                           VNC_PORT=\$((5900 + \${DISPLAY_NUM}))
                           VM_IP=\$(hostname -I | awk '{print \$1}')
+                          
+                          # Export DISPLAY for Docker to use (write to file so Jenkins can read it)
+                          export DISPLAY=\${VNC_DISPLAY}
+                          echo "\${VNC_DISPLAY}" > /tmp/jenkins_vnc_display.txt
+                          echo "Exported DISPLAY=\${DISPLAY} for Docker containers"
+                          
                           echo ""
                           echo "═══════════════════════════════════════════════════════════════"
                           echo "✅ VNC SERVER READY"
@@ -244,6 +289,26 @@ pipeline {
                           exit 1
                         fi
                     """
+                    
+                    // Read the actual display used (in case alternative was used)
+                    script {
+                        try {
+                            def actualDisplayFile = sh(
+                                script: 'cat /tmp/jenkins_vnc_display.txt 2>/dev/null || echo ""',
+                                returnStdout: true
+                            ).trim()
+                            if (actualDisplayFile) {
+                                env.DISPLAY = actualDisplayFile
+                                echo "Using DISPLAY=${env.DISPLAY} for Docker deployment (from VNC setup)"
+                            } else {
+                                env.DISPLAY = vncDisplay
+                                echo "Using DISPLAY=${env.DISPLAY} for Docker deployment (default)"
+                            }
+                        } catch (Exception e) {
+                            env.DISPLAY = vncDisplay
+                            echo "Using DISPLAY=${env.DISPLAY} for Docker deployment (fallback)"
+                        }
+                    }
                 }
             }
         }
