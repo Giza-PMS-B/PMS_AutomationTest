@@ -36,8 +36,10 @@ build/
 .vscode/
 
 ### .idea and .allure ###
-.allure
 .idea
 
 ### Mac OS ###
 .DS_Store
+
+.idea
+.allure
