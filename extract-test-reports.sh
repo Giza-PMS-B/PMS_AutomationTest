@@ -29,22 +29,27 @@ if [ -f "$CONTAINER_ID_FILE" ]; then
   fi
 fi
 
-# Method 2: Get container ID from service task inspection
+# Method 2: Get container ID from service task inspection (with timeout, only if service exists)
 if [ -z "$CONTAINER_ID" ]; then
-  echo "Trying to find container from service tasks..."
-  TASK_ID=$(docker service ps ${SERVICE_FULL_NAME} --format "{{.ID}}" --no-trunc | head -1)
-  
-  if [ -n "$TASK_ID" ]; then
-    echo "Found task ID: ${TASK_ID}"
+  # Check if service still exists before querying
+  if docker service ls --format "{{.Name}}" 2>/dev/null | grep -q "^${SERVICE_FULL_NAME}$"; then
+    echo "Trying to find container from service tasks..."
+    TASK_ID=$(timeout 10 docker service ps ${SERVICE_FULL_NAME} --format "{{.ID}}" --no-trunc 2>/dev/null | head -1 || echo "")
     
-    # Try to get container ID from task labels
-    CONTAINER_ID=$(docker ps -a --filter "label=com.docker.swarm.task.id=${TASK_ID}" --format "{{.ID}}" | head -1)
-    
-    # Find by service name pattern (Docker Swarm format: stack_service.slot.random)
-    if [ -z "$CONTAINER_ID" ]; then
-      echo "Trying to find container by name pattern..."
-      CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1)
+    if [ -n "$TASK_ID" ]; then
+      echo "Found task ID: ${TASK_ID}"
+      
+      # Try to get container ID from task labels
+      CONTAINER_ID=$(docker ps -a --filter "label=com.docker.swarm.task.id=${TASK_ID}" --format "{{.ID}}" | head -1)
+      
+      # Find by service name pattern (Docker Swarm format: stack_service.slot.random)
+      if [ -z "$CONTAINER_ID" ]; then
+        echo "Trying to find container by name pattern..."
+        CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1)
+      fi
     fi
+  else
+    echo "Service ${SERVICE_FULL_NAME} has been removed - searching stopped containers directly"
   fi
 fi
 
@@ -64,19 +69,27 @@ if [ -n "$CONTAINER_ID" ]; then
   echo "Found container: $CONTAINER_ID"
   echo "Extracting test reports..."
   
-  # Copy Allure results
-  docker cp ${CONTAINER_ID}:/app/reports/allure-results ./test-reports/ 2>/dev/null || \
-  docker cp ${CONTAINER_ID}:/app/target/allure-results ./test-reports/ 2>/dev/null || \
-  echo "⚠️ Could not find allure-results"
+  # Verify container still exists before trying to copy
+  if ! docker ps -a --format "{{.ID}}" | grep -q "^${CONTAINER_ID}$"; then
+    echo "⚠️ Container ${CONTAINER_ID} no longer exists, trying to find alternative..."
+    CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1)
+  fi
   
-  # Copy Allure report (if generated)
-  docker cp ${CONTAINER_ID}:/app/reports/allure-report ./test-reports/ 2>/dev/null || \
-  docker cp ${CONTAINER_ID}:/app/target/allure-report ./test-reports/ 2>/dev/null || \
-  echo "⚠️ Allure report not found (may need to generate with: mvn allure:report)"
-  
-  # Copy Maven surefire reports
-  docker cp ${CONTAINER_ID}:/app/target/surefire-reports ./test-reports/ 2>/dev/null || \
-  echo "⚠️ Could not find surefire-reports"
+  if [ -n "$CONTAINER_ID" ]; then
+    # Copy Allure results (with timeout protection)
+    timeout 30 docker cp ${CONTAINER_ID}:/app/reports/allure-results ./test-reports/ 2>/dev/null || \
+    timeout 30 docker cp ${CONTAINER_ID}:/app/target/allure-results ./test-reports/ 2>/dev/null || \
+    echo "⚠️ Could not find allure-results"
+    
+    # Copy Allure report (if generated)
+    timeout 30 docker cp ${CONTAINER_ID}:/app/reports/allure-report ./test-reports/ 2>/dev/null || \
+    timeout 30 docker cp ${CONTAINER_ID}:/app/target/allure-report ./test-reports/ 2>/dev/null || \
+    echo "⚠️ Allure report not found (may need to generate with: mvn allure:report)"
+    
+    # Copy Maven surefire reports
+    timeout 30 docker cp ${CONTAINER_ID}:/app/target/surefire-reports ./test-reports/ 2>/dev/null || \
+    echo "⚠️ Could not find surefire-reports"
+  fi
   
   echo ""
   echo "✅ Test reports extracted successfully"
