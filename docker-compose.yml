@@ -7,11 +7,13 @@ services:
       - pms-network
     environment:
       - browser=chrome
-      - headless=true
+      - headless=${HEADLESS:-true}  # Default: true (headless). Override with HEADLESS=false for visible Chrome
       - windowMaximize=true
       # baseUrl: Set from BASE_URL env var if provided, otherwise empty (Dockerfile will use properties file default)
       - baseUrl=${BASE_URL:-}
       - waitTimeOutSeconds=30
+      # DISPLAY: Set for visible Chrome (e.g., :1 for VNC). Only used when HEADLESS=false
+      - DISPLAY=${DISPLAY:-}
     deploy:
       replicas: 1
       restart_policy:
