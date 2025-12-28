@@ -4,22 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/Validations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/Validations.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddLeafSiteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddLeafSiteTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddParentSiteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddParentSiteTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/AddLeafSitesData.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/AddLeafSitePage_Data/AddLeafSitesData.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/AddParentSitesData.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/AddParentSitePage_Data/AddParentSitesData.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/AddPolygonData.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/AddPolygonPage_Data/AddPolygonData.json" afterDir="false" />
-    </list>
+    <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
