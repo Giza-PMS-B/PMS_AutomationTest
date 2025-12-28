@@ -1,4 +1,6 @@
-{"reserveParkingSlotText": "Reserve Parking Slot",
+{
+  "LanguageButtonLabel": "العربية",
+  "reserveParkingSlotText": "Reserve Parking Slot",
   "parkingSlotReservation": {
     "siteName": "the",
     "plateNumber": "123ADF",

@@ -2,9 +2,11 @@ package POM.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import utils.BrowserUtils;
 import utils.ElementActions;
+import utils.WaitUtils;
 
 
 public class ReserveParkingSlotPage {
@@ -23,7 +25,7 @@ public class ReserveParkingSlotPage {
 
     @Step("Select Leaf Site, Plate Number, Phone Number, Hours")
     public ReserveParkingSlotPage fillReservationForm(String siteName, String plateNumber, String phoneNumber, String hours) {
-        ElementActions.selectDropdownByVisibleText(siteNameDropDown, siteName);
+        new Select(WaitUtils.waitForVisibility(siteNameDropDown)).selectByContainsVisibleText(siteName);
         ElementActions.typeText(plateNumberField, plateNumber);
         ElementActions.typeText(phoneNumberField, phoneNumber);
         ElementActions.clearAndTypeText(hoursField, hours);
@@ -40,7 +42,7 @@ public class ReserveParkingSlotPage {
 
     @Step("Select Leaf Site")
     public ReserveParkingSlotPage selectLeafSite(String siteName) {
-        ElementActions.selectDropdownByVisibleText(siteNameDropDown, siteName);
+        new Select(WaitUtils.waitForVisibility(siteNameDropDown)).selectByContainsVisibleText(siteName);
         return this;
     }
 

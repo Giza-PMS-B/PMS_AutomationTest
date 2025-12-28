@@ -1,10 +1,19 @@
 {
-  "userCanReserveAParkingSlot": {
-    "reserveParkingSlotText": "حجز موقف سيارات",
-    "siteName": "موقف المطار",
+  "LanguageButtonLabel": "English",
+  "reserveParkingSlotText": "حجز موقف سيارات",
+  "parkingSlotReservation": {
+    "siteName": "وقوف1",
     "plateNumber": "123ADF",
     "phoneNumber": "0526938578",
-    "hours": "5",
+    "hours": "١",
     "bookingConfirmedText": "تم تأكيد الحجز"
+  },
+  "bookTicketButtonIsDisabledWhenFieldsAreNotFilled": {
+    "plateNumber": " ",
+    "phoneNumber": " ",
+    "hours": " "
+  },
+  "userIsAbleToSelectALeafSite": {
+    "siteName": "وقوف1"
   }
 }
