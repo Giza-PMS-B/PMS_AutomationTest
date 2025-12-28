@@ -1,9 +1,6 @@
 package utils;
 
-<<<<<<< HEAD
 import io.qameta.allure.Step;
-=======
->>>>>>> 6e708bf (Adding Add Polygon Test Cases)
 import org.openqa.selenium.WebDriver;
 
 import java.util.ArrayList;
@@ -15,10 +12,7 @@ public class BrowserUtils {
         return DriverFactory.getDriver();
     }
 
-<<<<<<< HEAD
     @Step("Navigate to Url : [{url}]")
-=======
->>>>>>> 6e708bf (Adding Add Polygon Test Cases)
     public static void navigateToUrl(String url) {
         driver().navigate().to(url);
     }

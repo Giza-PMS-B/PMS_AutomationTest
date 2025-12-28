@@ -130,7 +130,7 @@ public class AddParentSiteTests {
     public void beforeTest() {
         DriverFactory.InitializeDriver();
         new HomePage()
-                .navigateToHomePage(System.getProperty("baseUrl"))
+                .navigateToHomePage(System.getProperty("adminUrl"))
                 .languageSelect(System.getProperty("language"))
                 .assertOnPageHeader(homePageMessages.getTestData("$.homePageHeader"))
                 .clickOnGetStared();

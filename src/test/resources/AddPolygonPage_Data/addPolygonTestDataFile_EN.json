@@ -6,7 +6,8 @@
     "latitude_3": "20",
     "longitude_1": "55",
     "longitude_2": "30",
-    "longitude_3": "40"
+    "longitude_3": "40",
+    "AddPolygonSuccessMessage": "✓\nPolygon saved successfully!"
   },
   "validateThatDuplicatePointsAreNotAllowedInThePolygon": {
     "polygonName": "park-1",

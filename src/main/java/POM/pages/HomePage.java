@@ -1,5 +1,4 @@
 package POM.pages;
-<<<<<<< HEAD
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -19,27 +18,10 @@ public class HomePage {
 
     @Step("Click on 'Get Started' button")
     public HomePage clickOnGetStared() {
-=======
-import io.qameta.allure.Step;
-import org.openqa.selenium.By;
-import utils.BrowserUtils;
-import utils.ElementActions;
-
-public class HomePage {
-    private By getStartedButton = By.xpath("//button[@class='get-started-btn']");
-
-    public HomePage navigate() {
-        BrowserUtils.navigateToUrl(System.getProperty("adminUrl"));
-        return this;
-    }
-    @Step("Click On On Get Started Button")
-    public HomePage clickOnGetStartedButton() {
->>>>>>> 6e708bf (Adding Add Polygon Test Cases)
         ElementActions.clickElement(getStartedButton);
         return this;
     }
 
-<<<<<<< HEAD
     @Step
     public HomePage languageSelect(String language) {
         if (language.equalsIgnoreCase("AR")) {
@@ -59,6 +41,4 @@ public class HomePage {
         Validations.assertTextEquals(welcomeHeader, text);
         return this;
     }
-=======
->>>>>>> 6e708bf (Adding Add Polygon Test Cases)
 }

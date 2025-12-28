@@ -5,13 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure.bat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddSitePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/Validations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/Validations.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygonTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygonTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddLeafSiteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddLeafSiteTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddParentSiteTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddParentSiteTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/addPolygonTestDataFile_EN.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/AddPolygonPage_Data/addPolygonTestDataFile_EN.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +35,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MarkdownSettingsMigration">
@@ -76,10 +90,26 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/.allure" />
       <recent name="D:\Intellij projects\PMS_AutomationTest\src\test\resources\JsonTestDataFiles" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/test/resources/AddPolygonPage_Data" />
     </key>
   </component>
   <component name="RunManager" selected="TestNG.AddPolygonTest.adminCanAddPolygon">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="PMS_AutomationTest" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="PMS_AutomationTest" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
     <configuration name="AddPolygonTest.adminCanAddPolygon" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="PMS_AutomationTest" />
       <extension name="coverage">
@@ -176,11 +206,11 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="TestNG.AddPolygonTest.adminCanAddPolygon" />
+        <item itemvalue="TestNG.validations" />
+        <item itemvalue="TestNG.ValidationsTests" />
         <item itemvalue="TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled" />
         <item itemvalue="TestNG.ReserveParkingSlot" />
-        <item itemvalue="TestNG.ValidationsTests" />
-        <item itemvalue="TestNG.validations" />
+        <item itemvalue="TestNG.AddPolygonTest.adminCanAddPolygon" />
       </list>
     </recent_temporary>
   </component>
