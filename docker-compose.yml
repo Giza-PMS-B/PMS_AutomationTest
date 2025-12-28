@@ -18,8 +18,8 @@ services:
         condition: none
       resources:
         limits:
-          cpus: '1'
-          memory: 1.5G
+          cpus: '0.5'
+          memory: 1G
     volumes:
       # Mount to separate paths to avoid Maven clean issues
       - test-results:/app/reports/allure-results
