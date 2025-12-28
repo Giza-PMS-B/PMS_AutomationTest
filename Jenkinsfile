@@ -31,6 +31,22 @@ pipeline {
 
     stages {
 
+        stage('Debug Parameters') {
+            steps {
+                script {
+                    echo "═══════════════════════════════════════════════════════════════"
+                    echo "🔍 PARAMETER DEBUG INFO"
+                    echo "═══════════════════════════════════════════════════════════════"
+                    echo "VISIBLE_CHROME parameter: ${params.VISIBLE_CHROME}"
+                    echo "VISIBLE_CHROME type: ${params.VISIBLE_CHROME.getClass().getName()}"
+                    echo "VISIBLE_CHROME == true: ${params.VISIBLE_CHROME == true}"
+                    echo "VISIBLE_CHROME == 'true': ${params.VISIBLE_CHROME == 'true'}"
+                    echo "VNC_DISPLAY parameter: ${params.VNC_DISPLAY}"
+                    echo "═══════════════════════════════════════════════════════════════"
+                }
+            }
+        }
+
         stage('Checkout PMS Automation Test') {
             steps {
                 // TODO: Update the git URL to your actual repository
@@ -90,34 +106,74 @@ pipeline {
 
         stage('Setup VNC Server (if visible Chrome enabled)') {
             when {
-                expression { params.VISIBLE_CHROME == true }
+                expression { 
+                    return params.VISIBLE_CHROME == true || 
+                           params.VISIBLE_CHROME == 'true' ||
+                           (params.VISIBLE_CHROME != null && params.VISIBLE_CHROME.toString().toLowerCase() == 'true')
+                }
             }
             steps {
                 script {
                     echo "🌐 Setting up VNC server for visible Chrome..."
-                    sh '''
+                    echo "VISIBLE_CHROME parameter value: ${params.VISIBLE_CHROME}"
+                    echo "VNC_DISPLAY parameter value: ${params.VNC_DISPLAY}"
+                    
+                    def vncDisplay = params.VNC_DISPLAY ?: ':1'
+                    def displayNum = vncDisplay.replace(':', '')
+                    
+                    sh """
+                        set -e
+                        echo "═══════════════════════════════════════════════════════════════"
+                        echo "🔧 VNC SERVER SETUP"
+                        echo "═══════════════════════════════════════════════════════════════"
+                        
                         # Check if VNC server is installed
                         if ! command -v vncserver &> /dev/null; then
-                          echo "Installing VNC server..."
-                          sudo apt-get update
+                          echo "📦 Installing VNC server..."
+                          sudo apt-get update -qq
                           sudo apt-get install -y tigervnc-standalone-server tigervnc-common
+                          echo "✅ VNC server installed"
+                        else
+                          echo "✅ VNC server already installed"
                         fi
                         
                         # Check if VNC server is already running on the specified display
-                        DISPLAY_NUM=$(echo "${VNC_DISPLAY}" | tr -d ':')
-                        if pgrep -f "vncserver.*:${DISPLAY_NUM}" > /dev/null; then
-                          echo "✅ VNC server already running on ${VNC_DISPLAY}"
+                        DISPLAY_NUM='${displayNum}'
+                        VNC_DISPLAY='${vncDisplay}'
+                        
+                        if pgrep -f "vncserver.*:\${DISPLAY_NUM}" > /dev/null; then
+                          echo "✅ VNC server already running on \${VNC_DISPLAY}"
                         else
-                          echo "Starting VNC server on ${VNC_DISPLAY}..."
-                          vncserver ${VNC_DISPLAY} -geometry 1920x1080 -depth 24 -localhost no || {
-                            echo "⚠️  VNC server might already be running or failed to start"
-                            echo "Continuing anyway..."
-                          }
+                          echo "🚀 Starting VNC server on \${VNC_DISPLAY}..."
+                          # Kill any existing VNC on this display first
+                          vncserver -kill \${VNC_DISPLAY} 2>/dev/null || true
+                          # Start VNC server
+                          vncserver \${VNC_DISPLAY} -geometry 1920x1080 -depth 24 -localhost no
+                          echo "✅ VNC server started successfully"
                         fi
                         
-                        echo "✅ VNC server ready on ${VNC_DISPLAY}"
-                        echo "To view Chrome, connect VNC viewer to: $(hostname -I | awk '{print $1}'):$((5900 + ${DISPLAY_NUM}))"
-                    '''
+                        # Verify VNC is running
+                        sleep 2
+                        if pgrep -f "vncserver.*:\${DISPLAY_NUM}" > /dev/null; then
+                          VNC_PORT=\$((5900 + \${DISPLAY_NUM}))
+                          VM_IP=\$(hostname -I | awk '{print \$1}')
+                          echo ""
+                          echo "═══════════════════════════════════════════════════════════════"
+                          echo "✅ VNC SERVER READY"
+                          echo "═══════════════════════════════════════════════════════════════"
+                          echo "Display: \${VNC_DISPLAY}"
+                          echo "Port: \${VNC_PORT}"
+                          echo "Connect to: \${VM_IP}:\${VNC_PORT}"
+                          echo ""
+                          echo "To view Chrome:"
+                          echo "  1. Install VNC Viewer"
+                          echo "  2. Connect to: \${VM_IP}:\${VNC_PORT}"
+                          echo "═══════════════════════════════════════════════════════════════"
+                        else
+                          echo "❌ ERROR: VNC server failed to start"
+                          exit 1
+                        fi
+                    """
                 }
             }
         }
@@ -147,6 +203,11 @@ pipeline {
                         envVars = "DISPLAY=${env.DISPLAY} ${envVars}"
                     }
                     
+                    // Add placement constraint for visible Chrome (run on manager node where VNC is set up)
+                    if (params.VISIBLE_CHROME) {
+                        envVars = "PLACEMENT_CONSTRAINT=node.role==manager ${envVars}"
+                    }
+                    
                     // Only add BASE_URL if it's set and not empty
                     if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
                         envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
@@ -154,6 +215,11 @@ pipeline {
                     } else {
                         echo "BASE_URL not set, will use properties file default"
                     }
+                    
+                    echo ""
+                    echo "Deploying with environment variables:"
+                    echo "${envVars}"
+                    echo ""
                     
                     sh """
                       ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
@@ -209,7 +275,11 @@ pipeline {
         
         stage('Display VNC Connection Info (if visible Chrome enabled)') {
             when {
-                expression { params.VISIBLE_CHROME == true }
+                expression { 
+                    return params.VISIBLE_CHROME == true || 
+                           params.VISIBLE_CHROME == 'true' ||
+                           (params.VISIBLE_CHROME != null && params.VISIBLE_CHROME.toString().toLowerCase() == 'true')
+                }
             }
             steps {
                 script {
