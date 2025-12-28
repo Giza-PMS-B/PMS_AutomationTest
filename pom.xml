@@ -87,6 +87,8 @@
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/1.9.25/aspectjweaver-1.9.25.jar"
                     </argLine>
                     <properties>
+                        <!--suppress UnresolvedMavenProperty -->
+                        <language>${language}</language>
                         <property>
                             <name>listener</name>
                             <value>utils.TestNgListener</value>
