@@ -11,6 +11,9 @@ import utils.JsonFileManager;
 public class AddParentSiteTests {
 
     JsonFileManager siteData;
+    JsonFileManager parentSiteMessages;
+    JsonFileManager homePageMessages;
+    JsonFileManager parkingTreeMessages;
     long timeStamp;
 
     @Test(description = "Verify admin can add a new main parent parking site successfully")
@@ -20,7 +23,7 @@ public class AddParentSiteTests {
         new ParkingTreePage()
                 .clickOnAddMainSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(parentSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + timeStamp, siteData.getTestData("$.siteData.names.validNameAr") + timeStamp);
     }
 
@@ -31,14 +34,18 @@ public class AddParentSiteTests {
         new ParkingTreePage()
                 .clickOnAddMainSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(parentSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + timeStamp, siteData.getTestData("$.siteData.names.validNameAr") + timeStamp)
-                .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn") +timeStamp , siteData.getTestData("$.siteData.names.validNameAr"))
+                .clickOnSaveButton();
+        new ParkingTreePage()
+                .clickOnAddMainSiteButton();
+        new AddSitePage()
+                .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + timeStamp, siteData.getTestData("$.siteData.names.validNameAr"))
                 .assertSaveButtonIsEnabled()
-                .assertOnFieldUniquenessErrorMessage("The site name is already existed")
-                .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn") , siteData.getTestData("$.siteData.names.validNameAr") +timeStamp )
+                .assertOnFieldUniquenessErrorMessage(parentSiteMessages.getTestData("$.siteNameUniquenessErrorMessage"))
+                .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr") + timeStamp)
                 .assertSaveButtonIsEnabled()
-                .assertOnFieldUniquenessErrorMessage("The site name is already existed");
+                .assertOnFieldUniquenessErrorMessage(parentSiteMessages.getTestData("$.siteNameUniquenessErrorMessage"));
     }
 
     @Test(description = "Verify admin can add a new parent parking site in side main site successfully")
@@ -47,7 +54,7 @@ public class AddParentSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(parentSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"));
     }
 
@@ -57,28 +64,27 @@ public class AddParentSiteTests {
         new ParkingTreePage()
                 .clickOnAddMainSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(parentSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.empty"), siteData.getTestData("$.siteData.names.validNameAr"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• This field is required")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.requiredFieldErrorMessage"))
                 .enterNameEn(siteData.getTestData("$.siteData.names.shortNameEn"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
                 .enterNameEn(siteData.getTestData("$.siteData.names.longNameEn"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
                 .enterNameEn(siteData.getTestData("$.siteData.names.nameEnWithDisallowedSpecialCharacter"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter valid input using English letters, and the following special characters: [ - , _ , space, .]")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.invalidEnglishNameErrorMessage"))
                 .enterNameEn(siteData.getTestData("$.siteData.names.validNameAr"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter valid input using English letters, and the following special characters: [ - , _ , space, .]")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.invalidEnglishNameErrorMessage"))
                 .enterNameEn(siteData.getTestData("$.siteData.names.shortNameAr"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
-                .assertOnFieldSecondErrorMessage("• Please enter valid input using English letters, and the following special characters: [ - , _ , space, .]");
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
+                .assertOnFieldSecondErrorMessage(parentSiteMessages.getTestData("$.invalidEnglishNameErrorMessage"));
     }
-
 
     @Test(description = "Name AR field tests")
     @Severity(SeverityLevel.CRITICAL)
@@ -86,34 +92,37 @@ public class AddParentSiteTests {
         new ParkingTreePage()
                 .clickOnAddMainSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(parentSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.empty"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• This field is required")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.requiredFieldErrorMessage"))
                 .enterNameAr(siteData.getTestData("$.siteData.names.shortNameAr"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
                 .enterNameAr(siteData.getTestData("$.siteData.names.longNameAr"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
                 .enterNameAr(siteData.getTestData("$.siteData.names.nameEnWithDisallowedSpecialCharacter"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter valid input using Arabic letters, and the following special characters: [ - , _ , space, .]")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.invalidArabicNameErrorMessage"))
                 .enterNameAr(siteData.getTestData("$.siteData.names.validNameEn"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter valid input using Arabic letters, and the following special characters: [ - , _ , space, .]")
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.invalidArabicNameErrorMessage"))
                 .enterNameAr(siteData.getTestData("$.siteData.names.shortNameEn"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The site name must contain number of characters in the range 3 to 100 characters")
-                .assertOnFieldSecondErrorMessage("• Please enter valid input using Arabic letters, and the following special characters: [ - , _ , space, .]")
-                .enterNameAr(siteData.getTestData("$.siteData.names.validNameAr") +timeStamp)
+                .assertOnFieldFirstErrorMessage(parentSiteMessages.getTestData("$.siteNameLengthRangeErrorMessage"))
+                .assertOnFieldSecondErrorMessage(parentSiteMessages.getTestData("$.invalidArabicNameErrorMessage"))
+                .enterNameAr(siteData.getTestData("$.siteData.names.validNameAr") + timeStamp)
                 .assertSaveButtonIsEnabled()
-                .assertOnFieldUniquenessErrorMessage("The site name is already existed");
+                .assertOnFieldUniquenessErrorMessage(parentSiteMessages.getTestData("$.siteNameUniquenessErrorMessage"));
     }
 
     @BeforeClass
     public void setup() {
-        siteData = new JsonFileManager("src/test/resources/AddParentSitesData.json");
+        siteData = new JsonFileManager("src/test/resources/AddParentSitePage_Data/AddParentSitesData.json");
+        parentSiteMessages = new JsonFileManager("src/test/resources/AddParentSitePage_Data/AddParentSiteMessages_" + System.getProperty("language") + ".json");
+        homePageMessages = new JsonFileManager("src/test/resources/HomePage_Data/HomePageMessages_" + System.getProperty("language") + ".json");
+        parkingTreeMessages = new JsonFileManager("src/test/resources/ParkingTreePage_Data/ParkingTreeMessages_" + System.getProperty("language") + ".json");
         System.out.println(".....ADD PARENT SITE CLASS STARTS.....");
     }
 
@@ -122,10 +131,11 @@ public class AddParentSiteTests {
         DriverFactory.InitializeDriver();
         new HomePage()
                 .navigateToHomePage(System.getProperty("baseUrl"))
-                .assertOnPageHeader("Welcome to Admin Portal")
+                .languageSelect(System.getProperty("language"))
+                .assertOnPageHeader(homePageMessages.getTestData("$.homePageHeader"))
                 .clickOnGetStared();
         new ParkingTreePage()
-                .assertOnMainParkingHeader("Admin Portal")
+                .assertOnMainParkingHeader(parkingTreeMessages.getTestData("$.parkingTreeHeader"))
                 .assertAddSiteButtonEnabled();
     }
 
@@ -138,5 +148,4 @@ public class AddParentSiteTests {
     public void tearDown() {
         System.out.println(".....ADD PARENT SITE CLASS ENDS.....");
     }
-
 }
