@@ -29,6 +29,7 @@ RUN apt-get update && \
     unzip \
     curl \
     xvfb \
+    python3 \
     ca-certificates \
     fonts-liberation \
     libasound2 \
@@ -75,14 +76,17 @@ RUN echo "Cache bust: ${CACHE_BUST}" && \
     else \
         echo "Unsupported architecture: $ARCH. Only amd64/x86_64 and arm64/aarch64 are supported." && exit 1; \
     fi && \
-    # Get Chrome version from API (fallback to fixed version if API fails)
-    CHROME_VERSION=$(curl -sf "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" 2>/dev/null | grep -oE '"version": "[^"]+' | head -1 | cut -d'"' -f4 || echo "") && \
+    # Get Chrome stable version from API
+    CHROME_VERSION=$(curl -sf "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" 2>/dev/null | python3 -c "import sys, json; data=json.load(sys.stdin); print(data['channels']['Stable']['version'])" 2>/dev/null || echo "") && \
     if [ -z "$CHROME_VERSION" ]; then \
-        CHROME_VERSION="131.0.6778.85"; \
-        echo "Using fallback Chrome version: $CHROME_VERSION"; \
-    else \
-        echo "Detected Chrome version: $CHROME_VERSION"; \
+        # Fallback: try grep method
+        CHROME_VERSION=$(curl -sf "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json" 2>/dev/null | grep -A 2 '"stable"' | grep '"version"' | head -1 | cut -d'"' -f4 || echo "") && \
+        if [ -z "$CHROME_VERSION" ]; then \
+            CHROME_VERSION="131.0.6778.85"; \
+            echo "Using fallback Chrome version: $CHROME_VERSION"; \
+        fi; \
     fi && \
+    echo "Installing Chrome version: $CHROME_VERSION" && \
     # Install Chrome
     echo "Downloading Chrome ${CHROME_PLATFORM} version ${CHROME_VERSION}..." && \
     wget -q "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/${CHROME_PLATFORM}/chrome-${CHROME_PLATFORM}.zip" -O /tmp/chrome.zip && \
