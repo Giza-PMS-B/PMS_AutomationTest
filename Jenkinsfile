@@ -127,9 +127,11 @@ pipeline {
                 script {
                     echo "🚀 Deploying to Docker Swarm..."
                     if (params.VISIBLE_CHROME) {
+                        def displayNum = Integer.parseInt(params.VNC_DISPLAY.replace(':', ''))
+                        def vncPort = 5900 + displayNum
                         echo "  • Chrome Mode: VISIBLE (headless=false)"
                         echo "  • Display: ${params.VNC_DISPLAY}"
-                        echo "  • VNC Port: $((5900 + Integer.parseInt(params.VNC_DISPLAY.replace(':', ''))))"
+                        echo "  • VNC Port: ${vncPort}"
                     } else {
                         echo "  • Chrome Mode: HEADLESS (default)"
                     }
