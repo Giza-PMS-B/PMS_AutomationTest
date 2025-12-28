@@ -1,0 +1,8 @@
+{
+  "addSiteFormHeader": "إضافة موقع",
+  "requiredFieldErrorMessage": "• هذا الحقل مطلوب",
+  "siteNameLengthRangeErrorMessage": "• يجب أن يحتوي اسم الموقع على عدد من الأحرف في النطاق من 3 إلى 100 حرف",
+  "invalidEnglishNameErrorMessage": "• يرجى إدخال نص صحيح باستخدام الأحرف الإنجليزية والرموز التالية: [ - , _ , مسافة, .]",
+  "invalidArabicNameErrorMessage": "• يرجى إدخال نص صحيح باستخدام الأحرف العربية والرموز التالية: [ - , _ , مسافة, .]",
+  "siteNameUniquenessErrorMessage": "يوجد موقع بنفس الاسم في هذا المستوى"
+}

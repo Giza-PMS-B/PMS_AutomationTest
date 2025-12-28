@@ -1,0 +1,8 @@
+{
+  "addSiteFormHeader": "Add Site",
+  "requiredFieldErrorMessage": "• This field is required",
+  "siteNameLengthRangeErrorMessage": "• The site name must contain number of characters in the range 3 to 100 characters",
+  "invalidEnglishNameErrorMessage": "• Please enter valid input using English letters, and the following special characters: [ - , _ , space, .]",
+  "invalidArabicNameErrorMessage": "• Please enter valid input using Arabic letters, and the following special characters: [ - , _ , space, .]",
+  "siteNameUniquenessErrorMessage": "A site with the same name already exists at this level"
+}
