@@ -95,12 +95,12 @@ pipeline {
                 sh """
                   SERVICE="${STACK_NAME}_${SERVICE_NAME}"
                   for i in {1..60}; do
-                    RUNNING=\$(docker service inspect \${SERVICE} --format '{{.ServiceStatus.RunningTasks}}' 2>/dev/null || echo "0")
-                    if [ "\${RUNNING}" -ge "1" ]; then
+                    STATE=\$(docker service ps \${SERVICE} --filter "desired-state=running" --format "{{.CurrentState}}" 2>/dev/null | head -n1 || echo "")
+                    if echo "\${STATE}" | grep -q "Running"; then
                       echo "✅ Service \${SERVICE} is running"
                       exit 0
                     fi
-                    echo "Waiting for service... (\${i}/30)"
+                    echo "Waiting for service... (\${i}/60) - Current state: \${STATE:-not found}"
                     sleep 2
                   done
                   echo "❌ Service \${SERVICE} failed to start"
