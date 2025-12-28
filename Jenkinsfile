@@ -171,12 +171,42 @@ pipeline {
                           return 1  # Display is not active
                         }
                         
+                        # Setup VNC password non-interactively (required for first-time setup)
+                        setup_vnc_password() {
+                          local vnc_passwd_dir="\${HOME}/.vnc"
+                          mkdir -p "\${vnc_passwd_dir}"
+                          
+                          # Check if password file already exists
+                          if [ -f "\${vnc_passwd_dir}/passwd" ]; then
+                            echo "✅ VNC password already configured"
+                            return 0
+                          fi
+                          
+                          echo "Setting up VNC password (non-interactive)..."
+                          # Set a default password: vncpass
+                          # Use printf instead of echo -e for better compatibility
+                          printf "vncpass\nvncpass\nn\n" | vncpasswd > /dev/null 2>&1
+                          
+                          # Verify password was set
+                          if [ -f "\${vnc_passwd_dir}/passwd" ]; then
+                            chmod 600 "\${vnc_passwd_dir}/passwd"
+                            echo "✅ VNC password configured successfully"
+                            return 0
+                          else
+                            echo "⚠️  VNC password setup failed, will try SecurityTypes=None"
+                            return 1
+                          fi
+                        }
+                        
                         # Function to try starting VNC on a display
                         try_start_vnc() {
                           local display=\$1
                           local num=\$(echo \$display | tr -d ':')
                           
                           echo "Attempting to start VNC on \${display}..."
+                          
+                          # Skip password setup - use SecurityTypes=None for non-interactive environments
+                          # setup_vnc_password  # Commented out - using no-password mode instead
                           
                           # Aggressively clean up lock files (with sudo if needed)
                           echo "Cleaning up lock files for display \${num}..."
@@ -199,9 +229,30 @@ pipeline {
                           vncserver -kill \${display} 2>/dev/null || true
                           sleep 1
                           
-                          # Start VNC server
-                          VNC_OUTPUT=\$(vncserver \${display} -geometry 1920x1080 -depth 24 -localhost no 2>&1)
+                          # Setup VNC password non-interactively (if not already set)
+                          VNC_PASSWD_DIR="\${HOME}/.vnc"
+                          mkdir -p "\${VNC_PASSWD_DIR}"
+                          if [ ! -f "\${VNC_PASSWD_DIR}/passwd" ]; then
+                            echo "Setting up VNC password (non-interactive)..."
+                            # Use vncpasswd with password via stdin
+                            # Password: vncpass (can be changed via Jenkins credentials in production)
+                            printf "vncpass\nvncpass\nn\n" | vncpasswd > /dev/null 2>&1 || {
+                              echo "⚠️  vncpasswd failed, will try without password"
+                            }
+                          else
+                            echo "✅ VNC password already configured"
+                          fi
+                          
+                          # Start VNC server without password (SecurityTypes=None)
+                          # This avoids password prompts in non-interactive environments like Jenkins
+                          echo "Starting VNC server without password (SecurityTypes=None)..."
+                          VNC_OUTPUT=\$(vncserver \${display} -geometry 1920x1080 -depth 24 -localhost no -SecurityTypes None 2>&1)
                           VNC_EXIT_CODE=\$?
+                          
+                          # Check output for any errors (but ignore password-related messages)
+                          if echo "\${VNC_OUTPUT}" | grep -qiE "error|Error|failed|Failed" && ! echo "\${VNC_OUTPUT}" | grep -qiE "password|Password"; then
+                            echo "VNC output: \${VNC_OUTPUT}"
+                          fi
                           
                           # Wait and check if it's actually running
                           sleep 2
