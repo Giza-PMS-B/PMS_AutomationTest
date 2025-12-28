@@ -5,6 +5,7 @@ pipeline {
         IMAGE_NAME     = "wagihh/pms-automation-test"
         STACK_NAME     = "pms-automation"
         SERVICE_NAME   = "pms-automation-test"
+        USE_SWARM       = "${USE_SWARM:-false}"  // Set to "false" to use standalone docker-compose
 
         BUILD_IMAGE    = "${IMAGE_NAME}:${BUILD_NUMBER}"
         LATEST_IMAGE   = "${IMAGE_NAME}:latest"
@@ -26,6 +27,9 @@ pipeline {
         }
 
         stage('Verify Docker Swarm') {
+            when {
+                expression { env.USE_SWARM == "true" }
+            }
             steps {
                 sh '''
                   STATE=$(docker info --format '{{.Swarm.LocalNodeState}}')
@@ -52,6 +56,9 @@ pipeline {
         }
 
         stage('Save Previous Image') {
+            when {
+                expression { env.USE_SWARM == "true" }
+            }
             steps {
                 script {
                     PREVIOUS_IMAGE = sh(
@@ -72,11 +79,12 @@ pipeline {
         }
 
         stage('Deploy to Docker Swarm') {
+            when {
+                expression { env.USE_SWARM == "true" }
+            }
             steps {
                 script {
-                    // Build environment variables for docker stack deploy
                     def envVars = "IMAGE_TAG=${BUILD_IMAGE}"
-                    // Only add BASE_URL if it's set and not empty
                     if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
                         envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
                         echo "Using BASE_URL: ${env.BASE_URL}"
@@ -90,7 +98,35 @@ pipeline {
             }
         }
 
+        stage('Deploy Standalone Container') {
+            when {
+                expression { env.USE_SWARM == "false" }
+            }
+            steps {
+                script {
+                    // Stop and remove existing container if it exists
+                    sh """
+                      docker-compose -f docker-compose.standalone.yml down || true
+                    """
+                    // Build environment variables
+                    def envVars = "IMAGE_TAG=${BUILD_IMAGE}"
+                    if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
+                        envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
+                        echo "Using BASE_URL: ${env.BASE_URL}"
+                    } else {
+                        echo "BASE_URL not set, will use properties file default"
+                    }
+                    sh """
+                      ${envVars} docker-compose -f docker-compose.standalone.yml up -d
+                    """
+                }
+            }
+        }
+
         stage('Verify Service is Running') {
+            when {
+                expression { env.USE_SWARM == "true" }
+            }
             steps {
                 sh """
                   SERVICE="${STACK_NAME}_${SERVICE_NAME}"
@@ -113,13 +149,46 @@ pipeline {
             }
         }
 
+        stage('Verify Container is Running') {
+            when {
+                expression { env.USE_SWARM == "false" }
+            }
+            steps {
+                sh """
+                  CONTAINER="${SERVICE_NAME}"
+                  i=0
+                  while [ \$i -lt 30 ]; do
+                    i=\$((i + 1))
+                    if docker ps --format "{{.Names}}" | grep -q "^\${CONTAINER}\$"; then
+                      echo "✅ Container \${CONTAINER} is running"
+                      exit 0
+                    fi
+                    echo "Waiting for container... (\$i/30)"
+                    sleep 2
+                  done
+                  echo "❌ Container \${CONTAINER} failed to start"
+                  docker ps -a --filter "name=\${CONTAINER}"
+                  exit 1
+                """
+            }
+        }
+
         stage('Wait for Test Execution') {
             steps {
-                sh "./wait-for-test-execution.sh ${STACK_NAME} ${SERVICE_NAME}"
+                script {
+                    if (env.USE_SWARM == "true") {
+                        sh "./wait-for-test-execution.sh ${STACK_NAME} ${SERVICE_NAME}"
+                    } else {
+                        sh "./wait-for-test-execution-standalone.sh ${SERVICE_NAME}"
+                    }
+                }
             }
         }
 
         stage('Check Test Results') {
+            when {
+                expression { env.USE_SWARM == "true" }
+            }
             steps {
                 sh "./check-test-results.sh ${STACK_NAME} ${SERVICE_NAME}"
             }
@@ -127,7 +196,13 @@ pipeline {
 
         stage('Extract Test Reports') {
             steps {
-                sh "./extract-test-reports.sh ${STACK_NAME} ${SERVICE_NAME}"
+                script {
+                    if (env.USE_SWARM == "true") {
+                        sh "./extract-test-reports.sh ${STACK_NAME} ${SERVICE_NAME}"
+                    } else {
+                        sh "./extract-test-reports-standalone.sh ${SERVICE_NAME}"
+                    }
+                }
             }
         }
     }
@@ -138,18 +213,22 @@ pipeline {
         }
 
         failure {
-            echo "❌ PMS Automation Test execution failed — rolling back"
+            echo "❌ PMS Automation Test execution failed"
             script {
-                if (PREVIOUS_IMAGE?.trim()) {
-                    script {
-                        def envVars = "IMAGE_TAG=${PREVIOUS_IMAGE}"
-                        if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
-                            envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
-                        }
-                        sh """
-                          ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
-                        """
+                if (env.USE_SWARM == "true" && PREVIOUS_IMAGE?.trim()) {
+                    echo "Rolling back to previous image..."
+                    def envVars = "IMAGE_TAG=${PREVIOUS_IMAGE}"
+                    if (env.BASE_URL != null && env.BASE_URL.toString().trim() != "") {
+                        envVars = "BASE_URL=${env.BASE_URL} ${envVars}"
                     }
+                    sh """
+                      ${envVars} docker stack deploy -c docker-compose.yml ${STACK_NAME}
+                    """
+                } else if (env.USE_SWARM == "false") {
+                    echo "Cleaning up standalone container..."
+                    sh """
+                      docker-compose -f docker-compose.standalone.yml down || true
+                    """
                 }
             }
         }

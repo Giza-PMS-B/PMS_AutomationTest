@@ -1,0 +1,33 @@
+version: "3.9"
+
+# Standalone Docker Compose (non-Swarm) configuration
+# Usage: docker-compose -f docker-compose.standalone.yml up
+# This uses less resources than Swarm mode
+
+services:
+  pms-automation-test:
+    image: ${IMAGE_TAG}
+    container_name: pms-automation-test
+    networks:
+      - pms-network
+    environment:
+      - browser=chrome
+      - headless=true
+      - windowMaximize=true
+      - baseUrl=${BASE_URL:-}
+      - waitTimeOutSeconds=30
+    volumes:
+      - test-results:/app/reports/allure-results
+      - test-reports:/app/reports/allure-report
+    # No resource limits in standalone mode - uses what's available
+    restart: "no"  # Don't restart on failure (same as condition: none in Swarm)
+
+networks:
+  pms-network:
+    external: true
+
+volumes:
+  test-results:
+  test-reports:
+
+
