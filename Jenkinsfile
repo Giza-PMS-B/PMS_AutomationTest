@@ -97,12 +97,13 @@ pipeline {
                   i=0
                   while [ \$i -lt 60 ]; do
                     i=\$((i + 1))
-                    STATE=\$(docker service ps \${SERVICE} --filter "desired-state=running" --format "{{.CurrentState}}" 2>/dev/null | head -n1 || echo "")
-                    if echo "\${STATE}" | grep -qE "^Running"; then
+                    RUNNING_TASKS=\$(docker service ps \${SERVICE} --format "{{.CurrentState}}" 2>/dev/null | grep -cE "^Running" || echo "0")
+                    if [ "\${RUNNING_TASKS}" -ge "1" ]; then
                       echo "✅ Service \${SERVICE} is running"
                       exit 0
                     fi
-                    echo "Waiting for service... (\$i/60) - Current state: \${STATE:-not found}"
+                    STATE=\$(docker service ps \${SERVICE} --format "{{.CurrentState}}" 2>/dev/null | head -n1 || echo "not found")
+                    echo "Waiting for service... (\$i/60) - Current state: \${STATE}"
                     sleep 2
                   done
                   echo "❌ Service \${SERVICE} failed to start"
