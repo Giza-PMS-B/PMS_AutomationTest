@@ -1,3 +1,46 @@
 {
-  "AddPolygonSuccessMessage": "✓\nتم حفظ المضلع بنجاح!"
+  "adminCanAddPolygon": {
+    "polygonName": "مول-2",
+    "latitude_1": "10",
+    "latitude_2": "15",
+    "latitude_3": "20",
+    "longitude_1": "55",
+    "longitude_2": "30",
+    "longitude_3": "40",
+    "AddPolygonSuccessMessage": "✓\nتم حفظ المضلع بنجاح!"
+  },
+  "validateThatDuplicatePointsAreNotAllowedInThePolygon": {
+    "polygonName": "مول-2",
+    "latitude_1": "10",
+    "latitude_2": "15",
+    "latitude_3": "15",
+    "longitude_1": "55",
+    "longitude_2": "30",
+    "longitude_3": "30",
+    "duplicatePointsAreNotAllowedInThePolygonText": "• النقاط المكررة غير مسموحة في المضلع"
+  },
+  "validateThatAdminCannotAddPolygonWithEmptyFields": {
+    "polygonName": "",
+    "latitude_1": " ",
+    "latitude_2": " ",
+    "latitude_3": " ",
+    "longitude_1": " ",
+    "longitude_2": " ",
+    "longitude_3": " "
+  },
+  "validateThatLongitudeAndLatitudeShowsErrorWhenTheyAreOutOfRange": {
+    "latitude_1": "100",
+    "latitude_2": "15",
+    "latitude_3": "15",
+    "longitude_1": "555",
+    "longitude_2": "30",
+    "longitude_3": "30",
+    "latitudeRangeText": "• النطاق: -90 إلى +90",
+    "longitudeRangeText": "• النطاق: -180 إلى +180"
+  },
+  "validateThatErrorMessageAppearsWhenTheLengthOPolygonNameIsOutOfRange": {
+    "polygonName_lessThanRange": "قل",
+    "polygonName_moreThanRange": "للللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللللل",
+    "polygonNameRangeErrorMessage": "• يجب أن يحتوي اسم المضلع على عدد من الأحرف في النطاق من 3 إلى 100 حرف"
+  }
 }

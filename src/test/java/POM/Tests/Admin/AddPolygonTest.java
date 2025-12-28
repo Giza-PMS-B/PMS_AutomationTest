@@ -25,7 +25,8 @@ public class AddPolygonTest {
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
                 .fillPolygonForm(testData.getTestData("adminCanAddPolygon.polygonName"), testData.getTestData("adminCanAddPolygon.latitude_1"), testData.getTestData("adminCanAddPolygon.latitude_2"), testData.getTestData("adminCanAddPolygon.latitude_3"), testData.getTestData("adminCanAddPolygon.longitude_1"), testData.getTestData("adminCanAddPolygon.longitude_2"), testData.getTestData("adminCanAddPolygon.longitude_3"))
-                .clickOnSavePolygonButton();
+                .clickOnSavePolygonButton()
+                .assertOnAddPolygonSuccessMessage(testData.getTestData("adminCanAddPolygon.AddPolygonSuccessMessage"));
     }
 
     @Test(description = "Add Polygon - Validate That Duplicate points are not allowed in the polygon")
@@ -40,7 +41,7 @@ public class AddPolygonTest {
                 .leafToggle()
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.polygonName"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_3"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_3"))
+                .fillPolygonForm(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.polygonName")+System.currentTimeMillis(), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.latitude_3"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_1"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_2"), testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.longitude_3"))
                 .assertOnDuplicatePointsAreNotAllowedInThePolygonText(testData.getTestData("validateThatDuplicatePointsAreNotAllowedInThePolygon.duplicatePointsAreNotAllowedInThePolygonText"));
     }
 
@@ -96,14 +97,16 @@ public class AddPolygonTest {
 
     @BeforeClass(description = "Initialize Json File Manager")
     public void beforeClass() {
-        testData = new JsonFileManager("src/test/resources/JsonTestDataFiles/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
+        testData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
     }
 
     @BeforeMethod(description = "Setup")
     public void setup() {
         DriverFactory.InitializeDriver();
         new HomePage()
-                .navigateToHomePage(System.getProperty("adminUrl"));
+                .navigateToHomePage(System.getProperty("adminUrl"))
+                .languageSelect(System.getProperty("language"));
+
     }
 
     @AfterMethod

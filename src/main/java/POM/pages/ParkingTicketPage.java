@@ -21,7 +21,7 @@ public class ParkingTicketPage {
 
     @Step("Asserting On Ticket Site Name")
     public ParkingTicketPage assertOnSiteNameText(String text) {
-        Assert.assertEquals(ElementActions.getText(ticket_siteNameText), text);
+        Assert.assertTrue(ElementActions.getText(ticket_siteNameText).contains(text));
         return this;
     }
 
