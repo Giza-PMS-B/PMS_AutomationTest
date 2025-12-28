@@ -1,0 +1,21 @@
+{
+  "adminCanAddPolygon": {
+    "polygonName": "park-1",
+    "latitude_1": "10",
+    "latitude_2": "15",
+    "latitude_3": "20",
+    "longitude_1": "55",
+    "longitude_2": "30",
+    "longitude_3": "40"
+  },
+  "validateThatDuplicatePointsAreNotAllowedInThePolygon": {
+    "polygonName": "park-1",
+    "latitude_1": "10",
+    "latitude_2": "15",
+    "latitude_3": "15",
+    "longitude_1": "55",
+    "longitude_2": "30",
+    "longitude_3": "30",
+    "duplicatePointsAreNotAllowedInThePolygonText": "• Duplicate points are not allowed in the polygon"
+  }
+}

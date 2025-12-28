@@ -91,8 +91,6 @@
                         <property>
                             <name>listener</name>
                             <value>utils.TestNgListener</value>
-                            <name>listener</name>
-                            <value>utils.AllureReportChangesListener</value>
                         </property>
                     </properties>
                 </configuration>

@@ -1,7 +1,7 @@
 {
   "userCanReserveAParkingSlot": {
     "reserveParkingSlotText": "Reserve Parking Slot",
-    "siteName": "Mall Parking",
+    "siteName": "the",
     "plateNumber": "123ADF",
     "phoneNumber": "0526938578",
     "hours": "5",
@@ -9,13 +9,12 @@
   },
   "bookTicketButtonIsDisabledWhenFieldsAreNotFilled": {
     "reserveParkingSlotText": "Reserve Parking Slot",
-    "siteName": " ",
     "plateNumber": " ",
     "phoneNumber": " ",
     "hours": " "
   },
   "userIsAbleToSelectALeafSite": {
     "reserveParkingSlotText": "Reserve Parking Slot",
-    "siteName": "Mall Parking"
+    "siteName": "the"
   }
 }

@@ -2,7 +2,10 @@ package utils;
 
 import com.jayway.jsonpath.JsonPath;
 import com.jayway.jsonpath.PathNotFoundException;
+<<<<<<< HEAD
 import io.qameta.allure.Step;
+=======
+>>>>>>> 6e708bf (Adding Add Polygon Test Cases)
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;

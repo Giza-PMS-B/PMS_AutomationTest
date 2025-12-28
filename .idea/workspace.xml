@@ -5,12 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="87b5f9d8-c4ca-4252-91c8-11ace6954ac0" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure" beforeDir="false" afterPath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure.bat" beforeDir="false" afterPath="$PROJECT_DIR$/.allure/allure-2.31.0/bin/allure.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddMainSitePage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddParentPage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/AddPolygonPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/HomePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkerLanguage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkerLanguage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTicketPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTicketPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ParkingTreePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/POM/pages/ReserveParkingSlotPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/AlertActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/AlertActions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/AllureReportChangesListener.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/BrowserUtils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DriverFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/ElementActions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/JsonFileManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/PropertiesReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/PropertiesReader.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/TestNgListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/WaitUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/WaitUtils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/enviroment.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/enviroment.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/excution.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/excution.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/ReserveParkingSlot.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/POM/Tests/ValidationsTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/POM/Tests/ValidationsTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_AR.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_AR.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_EN.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_EN.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,7 +53,7 @@
     <option name="stateVersion" value="1" />
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -55,6 +77,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "TestNG.AddPolygon.adminCanAddPolygon.executor": "Run",
     "TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled.executor": "Run",
     "TestNG.ReserveParkingSlot.executor": "Run",
     "TestNG.ValidationsTests.executor": "Run",
@@ -62,10 +85,10 @@
     "TestNG.test.test1.executor": "Run",
     "TestNG.testFramework.testcase1.executor": "Run",
     "TestNG.validations.executor": "Run",
-    "git-widget-placeholder": "Basant-addPolygon/parker-Features",
+    "git-widget-placeholder": "AddPolygon/Parker-Features",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Intellij projects/PMS_AutomationTest/src/test/resources/JsonTestDataFiles",
+    "last_opened_file_path": "/home/basant/PMS_AutomationTest",
     "nodejs_package_manager_path": "npm",
     "onboarding.tips.debug.path": "D:/companies/Giza_Systems_Internship/GRADUATION_PROJECT/PMS_AutomationTest/untitled/src/main/java/com/gizaSystems/Main.java",
     "settings.editor.selected.configurable": "preferences.keymap",
@@ -77,24 +100,18 @@
       <recent name="D:\Intellij projects\PMS_AutomationTest\src\test\resources\JsonTestDataFiles" />
     </key>
   </component>
-  <component name="RunManager" selected="TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled">
-    <configuration default="true" type="JetRunConfigurationType">
+  <component name="RunManager" selected="TestNG.AddPolygon.adminCanAddPolygon">
+    <configuration name="AddPolygon.adminCanAddPolygon" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="PMS_AutomationTest" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Frameworktest.testcase1" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="GS_AutomationExercise_Task" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="POM.Tests.*" />
+          <option name="PATTERN" value="POM.Tests.Admin.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="POM.Tests" />
-      <option name="MAIN_CLASS_NAME" value="POM.Tests.Frameworktest" />
-      <option name="METHOD_NAME" value="testcase1" />
+      <option name="PACKAGE_NAME" value="POM.Tests.Admin" />
+      <option name="MAIN_CLASS_NAME" value="POM.Tests.Admin.AddPolygon" />
+      <option name="METHOD_NAME" value="adminCanAddPolygon" />
       <option name="TEST_OBJECT" value="METHOD" />
       <properties />
       <listeners />
@@ -173,18 +190,19 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="TestNG.AddPolygon.adminCanAddPolygon" />
         <item itemvalue="TestNG.ReserveParkingSlot.bookTicketButtonIsDisabledWhenFieldsAreNotFilled" />
         <item itemvalue="TestNG.ReserveParkingSlot" />
         <item itemvalue="TestNG.ValidationsTests" />
         <item itemvalue="TestNG.validations" />
-        <item itemvalue="TestNG.Frameworktest.testcase1" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+        <option value="bundled-jdk-30f59d01ecdd-26cb7f24e5b0-intellij.indexing.shared.core-IU-253.29346.138" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.29346.138" />
       </set>
     </attachedChunks>
   </component>
@@ -199,10 +217,29 @@
       <workItem from="1766268328945" duration="1439000" />
       <workItem from="1766269783605" duration="4690000" />
       <workItem from="1766274630890" duration="2340000" />
+      <workItem from="1766613310756" duration="1412000" />
+      <workItem from="1766614869324" duration="932000" />
+      <workItem from="1766659271543" duration="1517000" />
+      <workItem from="1766756542015" duration="8414000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/test/java/POM/Tests/Admin/AddPolygon.java</url>
+          <line>17</line>
+          <properties class="POM.Tests.Admin.AddPolygon" method="adminCanAddPolygon">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
