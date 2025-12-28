@@ -19,7 +19,7 @@ pipeline {
                 // TODO: Update the git URL to your actual repository
                 git(
                     url: 'https://github.com/Giza-PMS-B/PMS_AutomationTest.git',
-                    branch: 'devops2',
+                    branch: 'latesttt',
                     credentialsId: 'swarm-id'
                 )
             }
