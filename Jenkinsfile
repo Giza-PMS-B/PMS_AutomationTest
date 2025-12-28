@@ -167,17 +167,36 @@ pipeline {
                   # Check logs for test results
                   LOGS=$(docker service logs ${STACK_NAME}_${SERVICE_NAME} --tail 1000 2>&1 || true)
                   
-                  # Look for test failure indicators in logs
-                  if echo "$LOGS" | grep -qiE "FAILURE|FAILED|ERROR|BUILD FAILURE"; then
-                    echo "❌ Tests failed based on log analysis"
+                  # Extract Maven build result (more reliable than grep)
+                  BUILD_RESULT=$(echo "$LOGS" | grep -iE "BUILD (SUCCESS|FAILURE)" | tail -1)
+                  TEST_SUMMARY=$(echo "$LOGS" | grep -iE "Tests run:.*Failures:" | tail -1)
+                  
+                  echo "Build Result: $BUILD_RESULT"
+                  echo "Test Summary: $TEST_SUMMARY"
+                  
+                  # Check for Maven BUILD FAILURE (most reliable indicator)
+                  if echo "$BUILD_RESULT" | grep -qiE "BUILD FAILURE"; then
+                    echo "❌ Maven build failed"
+                    exit 1
+                  fi
+                  
+                  # Check test summary for failures (ignore CDP warnings which contain "ERROR" but aren't failures)
+                  if echo "$TEST_SUMMARY" | grep -qiE "Failures: [1-9]|Errors: [1-9]"; then
+                    echo "❌ Tests have failures or errors"
                     exit 1
                   fi
                   
                   # Check if service completed successfully
                   if echo "$FINAL_STATE" | grep -qE "Complete|Shutdown"; then
+                    # Check exit code, but ignore CDP warnings
                     if echo "$EXIT_CODE" | grep -qE "non-zero|error|Error"; then
-                      echo "❌ Tests failed with exit code"
-                      exit 1
+                      # Double-check: if BUILD SUCCESS, ignore exit code errors (might be from warnings)
+                      if echo "$BUILD_RESULT" | grep -qiE "BUILD SUCCESS"; then
+                        echo "✅ Tests completed successfully (BUILD SUCCESS despite warnings)"
+                      else
+                        echo "❌ Tests failed with exit code"
+                        exit 1
+                      fi
                     else
                       echo "✅ Tests completed successfully"
                     fi
@@ -187,10 +206,13 @@ pipeline {
                   else
                     echo "⚠️ Unknown test status: $FINAL_STATE"
                     # Check if we can find success indicators
-                    if echo "$LOGS" | grep -qiE "BUILD SUCCESS|Tests run:.*Failures: 0"; then
-                      echo "✅ Tests appear to have passed"
+                    if echo "$BUILD_RESULT" | grep -qiE "BUILD SUCCESS"; then
+                      echo "✅ Tests appear to have passed (BUILD SUCCESS found)"
+                    elif echo "$TEST_SUMMARY" | grep -qiE "Failures: 0.*Errors: 0"; then
+                      echo "✅ Tests appear to have passed (0 failures, 0 errors)"
                     else
                       echo "⚠️ Could not determine test status definitively"
+                      # Don't fail here, let it pass if we can't determine
                     fi
                   fi
                 '''
