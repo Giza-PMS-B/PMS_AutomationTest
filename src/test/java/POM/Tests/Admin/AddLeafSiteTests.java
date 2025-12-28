@@ -12,9 +12,8 @@ public class AddLeafSiteTests {
     JsonFileManager homePageMessages;
     JsonFileManager parkingTreeMessages;
     JsonFileManager siteData;
-    JsonFileManager polygonData;
     JsonFileManager LeafSiteMessages;
-    JsonFileManager polygonMessages;
+    JsonFileManager polygonData;
 
     long timeStamp;
 
@@ -29,8 +28,9 @@ public class AddLeafSiteTests {
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name"), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
-                .clickOnSavePolygonButton();
+                .fillPolygonForm(polygonData.getTestData("$.adminCanAddPolygon.polygonName")+System.currentTimeMillis(), polygonData.getTestData("$.adminCanAddPolygon.latitude_1"), polygonData.getTestData("$.adminCanAddPolygon.latitude_2"), polygonData.getTestData("$.adminCanAddPolygon.latitude_3"), polygonData.getTestData("$.adminCanAddPolygon.longitude_1"), polygonData.getTestData("$.adminCanAddPolygon.longitude_2"), polygonData.getTestData("$.adminCanAddPolygon.longitude_3"))
+                .clickOnSavePolygonButton()
+                .assertOnAddPolygonSuccessMessage(polygonData.getTestData("$.adminCanAddPolygon.AddPolygonSuccessMessage"));
         new AddSitePage()
                 .clickOnSaveButton();
     }
@@ -112,9 +112,9 @@ public class AddLeafSiteTests {
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + System.currentTimeMillis(), siteData.getTestData("$.siteData.names.validNameAr") + System.currentTimeMillis(), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name") + System.currentTimeMillis(), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
+                .fillPolygonForm(polygonData.getTestData("$.adminCanAddPolygon.polygonName")+System.currentTimeMillis(), polygonData.getTestData("$.adminCanAddPolygon.latitude_1"), polygonData.getTestData("$.adminCanAddPolygon.latitude_2"), polygonData.getTestData("$.adminCanAddPolygon.latitude_3"), polygonData.getTestData("$.adminCanAddPolygon.longitude_1"), polygonData.getTestData("$.adminCanAddPolygon.longitude_2"), polygonData.getTestData("$.adminCanAddPolygon.longitude_3"))
                 .clickOnSavePolygonButton()
-                .assertOnAddPolygonSuccessMessage(polygonMessages.getTestData("$.AddPolygonSuccessMessage"));
+                .assertOnAddPolygonSuccessMessage(polygonData.getTestData("$.adminCanAddPolygon.AddPolygonSuccessMessage"));
         new AddSitePage()
                 .clickOnSaveButton();
         new ParkingTreePage()
@@ -124,8 +124,9 @@ public class AddLeafSiteTests {
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + System.currentTimeMillis(), siteData.getTestData("$.siteData.names.validNameAr") + System.currentTimeMillis(), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name") + System.currentTimeMillis(), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
-                .clickOnSavePolygonButton();
+                .fillPolygonForm(polygonData.getTestData("$.adminCanAddPolygon.polygonName")+System.currentTimeMillis(), polygonData.getTestData("$.adminCanAddPolygon.latitude_1"), polygonData.getTestData("$.adminCanAddPolygon.latitude_2"), polygonData.getTestData("$.adminCanAddPolygon.latitude_3"), polygonData.getTestData("$.adminCanAddPolygon.longitude_1"), polygonData.getTestData("$.adminCanAddPolygon.longitude_2"), polygonData.getTestData("$.adminCanAddPolygon.longitude_3"))
+                .clickOnSavePolygonButton()
+                .assertOnAddPolygonSuccessMessage(polygonData.getTestData("$.adminCanAddPolygon.AddPolygonSuccessMessage"));
         new AddSitePage()
                 .clickOnSaveButton()
                 .assertOnFieldUniquenessErrorMessage(LeafSiteMessages.getTestData("$.integrationCodeUniquenessErrorMessage"));
@@ -157,12 +158,11 @@ public class AddLeafSiteTests {
 
     @BeforeClass
     public void setup() {
-        siteData = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSitesData.json");
-        polygonData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonData.json");
-        LeafSiteMessages = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSiteMessages_" + System.getProperty("language") + ".json");
-        polygonMessages = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonMessages_" + System.getProperty("language") + ".json");
         homePageMessages = new JsonFileManager("src/test/resources/HomePage_Data/HomePageMessages_" + System.getProperty("language") + ".json");
         parkingTreeMessages = new JsonFileManager("src/test/resources/ParkingTreePage_Data/ParkingTreeMessages_" + System.getProperty("language") + ".json");
+        LeafSiteMessages = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSiteMessages_" + System.getProperty("language") + ".json");
+        polygonData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
+        siteData = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSitesData.json");
         System.out.println(".....ADD PARENT SITE CLASS STARTS.....");
     }
 

@@ -80,28 +80,9 @@ public class AddPolygonPage {
         return this;
     }
 
-    @Step("Assert on Latitude Range Error Message")
-    public AddPolygonPage assertOnLatitudeRangeText(String text) {
-        Assert.assertEquals(ElementActions.getText(latitudeRangeText), text);
-        return this;
-    }
-
-    @Step("Assert on Longitude Range Error Message")
-    public AddPolygonPage assertOnLongitudeRangeText(String text) {
-        Assert.assertEquals(ElementActions.getText(longitudeRangeText), text);
-        return this;
-    }
-
-    @Step("Assert on Polygon Name Range Error Message")
-    public AddPolygonPage assertOnPolygonNameRangeErrorText(String text) {
-        Assert.assertEquals(ElementActions.getText(polygonNameRange_ErrorText), text);
-        return this;
-    }
-
 
     @Step("Adding Polygon Success Message [message={message}]")
-    public AddPolygonPage assertOnAddPolygonSuccessMessage(String message)
-    {
+    public AddPolygonPage assertOnAddPolygonSuccessMessage(String message) {
         Validations.assertTextEquals(SuccessMessageLocator, message);
         return this;
     }

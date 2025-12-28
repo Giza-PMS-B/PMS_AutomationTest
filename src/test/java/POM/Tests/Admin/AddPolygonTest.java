@@ -96,7 +96,7 @@ public class AddPolygonTest {
 
     @BeforeClass(description = "Initialize Json File Manager")
     public void beforeClass() {
-        testData = new JsonFileManager("src/test/resources/JsonTestDataFiles/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
+        testData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
     }
 
     @BeforeMethod(description = "Setup")
