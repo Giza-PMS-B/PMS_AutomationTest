@@ -16,6 +16,7 @@ COPY src ./src
 RUN mvn clean compile -B
 
 # Runtime stage
+# Using JDK instead of JRE because mvn clean test needs to compile
 FROM eclipse-temurin:21-jdk-jammy
 
 WORKDIR /app
@@ -123,15 +124,17 @@ WORKDIR /app
 
 # Run tests with Maven, using environment variables for configuration
 # baseUrl defaults to value in enviroment.properties if not provided via environment variable
-# Copy results to volume mounts after tests complete
+# Copy results to volume mounts after tests complete (even if tests fail)
 CMD mvn clean test -B \
     -Dbrowser=${browser:-chrome} \
     -Dheadless=${headless:-true} \
     -DwindowMaximize=${windowMaximize:-true} \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
-    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30} && \
+    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30}; \
+    TEST_EXIT_CODE=$?; \
     mkdir -p /app/reports && \
     cp -r /app/target/allure-results /app/reports/ 2>/dev/null || true && \
-    cp -r /app/target/allure-report /app/reports/ 2>/dev/null || true
+    cp -r /app/target/allure-report /app/reports/ 2>/dev/null || true && \
+    exit $TEST_EXIT_CODE
 
 
