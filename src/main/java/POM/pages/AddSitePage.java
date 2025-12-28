@@ -2,6 +2,7 @@ package POM.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import utils.BrowserUtils;
 import utils.ElementActions;
 import utils.Validations;
 
@@ -13,18 +14,19 @@ public class AddSitePage {
     private By priceField = By.id("pricePerHour");
     private By slotsField = By.id("numberOfSlots");
     private By integrationCodeField = By.id("integrationCode");
-    private By saveButton = By.xpath("//button[@class='btn btn-primary']");
+    private By saveButton = By.id("save-site-btn");
     private By successMessage = By.xpath("");
     private By languageButton = By.xpath("//button[@class='language-btn']");
     private By FirstErrorMessageLocator = By.xpath("(//div[@class='error-message']//div)[1]");
     private By SecondErrorMessageLocator = By.xpath("(//div[@class='error-message']//div)[2]");
     private By niquenessErrorMessageLocator = By.xpath("//span[@class='error-text']");
-    private By leafToggleCheckBox = By.xpath("//input[@type='checkbox']");
+    private By leafToggleCheckBoxLocator = By.xpath("//input[@type='checkbox']");
     private By addPolygonWarningMessage = By.xpath("//small[@class='text-warning']");
     private By addPolygonButton = By.xpath("//button[@class='add-polygon-btn']");
 
     @Step("Fill Parent Site Form with English and Arabic Names [englishName={englishName}, arabicName={arabicName}]")
     public AddSitePage fillParentSiteForm(String englishName, String arabicName) {
+        BrowserUtils.refreshPage();
         enterNameEn(englishName);
         enterNameAr(arabicName);
         clickOnSaveButton();
@@ -33,9 +35,10 @@ public class AddSitePage {
 
     @Step("Fill Parent and Leaf Site Form with all required ")
     public AddSitePage fillParentAndLeafSiteForm(String englishName, String arabicName, String price, String slots, String integrationCode) {
+        BrowserUtils.refreshPage();
         enterNameEn(englishName);
         enterNameAr(arabicName);
-        leafToggleButton();
+        leafToggle();
         enterPrice(price);
         enterNumberOfSlots(slots);
         enterIntegrationCode(integrationCode);
@@ -74,8 +77,8 @@ public class AddSitePage {
     }
 
     @Step("Toggle Leaf Site Button")
-    public AddSitePage leafToggleButton() {
-        ElementActions.checkCheckbox(leafToggleCheckBox);
+    public AddSitePage leafToggle() {
+        ElementActions.checkCheckbox(leafToggleCheckBoxLocator);
         return this;
     }
 

@@ -26,6 +26,12 @@ public class ParkingTreePage {
         return this;
     }
 
+    @Step("Switch application language")
+    public ParkingTreePage switchApplicationLanguage() {
+        ElementActions.clickElement(languageButton);
+        return this;
+    }
+
     @Step
     public ParkingTreePage assertAddSiteButtonEnabled() {
         Validations.assertButtonIsEnabled(addMainSiteButton);
