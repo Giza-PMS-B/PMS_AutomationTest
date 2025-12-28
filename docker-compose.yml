@@ -5,6 +5,7 @@ services:
     image: ${IMAGE_TAG}
     networks:
       - pms-net
+      - pms-admin_pms-net
     environment:
       - browser=chrome
       - headless=true
@@ -27,6 +28,8 @@ services:
 networks:
   pms-net:
     driver: overlay
+  pms-admin_pms-net:
+    external: true
 
 volumes:
   test-results:
