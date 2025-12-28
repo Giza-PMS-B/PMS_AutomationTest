@@ -7,14 +7,11 @@ services:
       - pms-network
     environment:
       - browser=chrome
-      - headless=${HEADLESS:-true}  # Default: true (headless). Override with HEADLESS=false for visible Chrome
+      - headless=true
       - windowMaximize=true
       # baseUrl: Set from BASE_URL env var if provided, otherwise empty (Dockerfile will use properties file default)
       - baseUrl=${BASE_URL:-}
       - waitTimeOutSeconds=30
-      # DISPLAY: Set for visible Chrome (e.g., :1 for VNC). Only used when HEADLESS=false
-      # VNC server must be running on host before deploying with HEADLESS=false
-      - DISPLAY=${DISPLAY:-:1}
     deploy:
       replicas: 1
       restart_policy:
@@ -23,16 +20,10 @@ services:
         limits:
           cpus: '0.5'
           memory: 1G
-      # When visible Chrome enabled, ensure container runs on manager node (where VNC is set up)
-      placement:
-        constraints:
-          - ${PLACEMENT_CONSTRAINT:-}  # Set to "node.role == manager" when HEADLESS=false
     volumes:
       # Mount to separate paths to avoid Maven clean issues
       - test-results:/app/reports/allure-results
       - test-reports:/app/reports/allure-report
-      # Mount X11 socket to connect to host's VNC/X11 server (required for visible Chrome)
-      - /tmp/.X11-unix:/tmp/.X11-unix:rw
     # Add labels for easier service identification
     labels:
       - "com.docker.stack.namespace=${STACK_NAME:-pms-automation}"
