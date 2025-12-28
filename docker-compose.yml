@@ -4,8 +4,7 @@ services:
   pms-automation-test:
     image: ${IMAGE_TAG}
     networks:
-      - pms-net
-      - pms-admin_pms-net
+      - pms-network
     environment:
       - browser=chrome
       - headless=true
@@ -17,6 +16,10 @@ services:
       replicas: 1
       restart_policy:
         condition: none
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1.5G
     volumes:
       # Mount to separate paths to avoid Maven clean issues
       - test-results:/app/reports/allure-results
@@ -26,9 +29,7 @@ services:
       - "com.docker.stack.namespace=${STACK_NAME:-pms-automation}"
 
 networks:
-  pms-net:
-    driver: overlay
-  pms-admin_pms-net:
+  pms-network:
     external: true
 
 volumes:
