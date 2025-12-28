@@ -22,6 +22,14 @@ public class HomePage {
         return this;
     }
 
+    @Step
+    public HomePage languageSelect(String language) {
+        if (language.equalsIgnoreCase("AR")) {
+            switchApplicationLanguage();
+        }
+        return this;
+    }
+
     @Step("Switch application language")
     public HomePage switchApplicationLanguage() {
         ElementActions.clickElement(languageButton);

@@ -141,8 +141,8 @@ public class ElementActions {
         getElement(locator).sendKeys(text);
     }
 
-    @Step("Clear and type text: [{text}] in element located by: [{locator}]")
-    public static void TypeTextWithoutClear(By locator, String text) {
+    @Step("type text: [{text}] in element located by: [{locator}]")
+    public static void typeText(By locator, String text) {
         getElement(locator).sendKeys(text);
     }
 

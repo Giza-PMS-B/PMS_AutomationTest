@@ -9,8 +9,13 @@ import utils.JsonFileManager;
 @Feature("Parking Sites Management")
 @Story("Add Leaf Site")
 public class AddLeafSiteTests {
+    JsonFileManager homePageMessages;
+    JsonFileManager parkingTreeMessages;
     JsonFileManager siteData;
     JsonFileManager polygonData;
+    JsonFileManager LeafSiteMessages;
+    JsonFileManager polygonMessages;
+
     long timeStamp;
 
     @Test(description = "Add a valid full leaf site with parent and leaf details")
@@ -20,7 +25,7 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
@@ -36,19 +41,19 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.empty"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• This field is required")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.requiredFieldErrorMessage"))
                 .enterPrice(siteData.getTestData("$.siteData.price.outOfRangeLow"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Price must be greater than 0")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.priceGreaterThanZeroErrorMessage"))
                 .enterPrice(siteData.getTestData("$.siteData.price.outOfRangeHigh"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Price cannot exceed 999.99")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.priceMaxLimitErrorMessage"))
                 .enterPrice(siteData.getTestData("$.siteData.price.nonNumericInput"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• This field is required");
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.requiredFieldErrorMessage"));
     }
 
     @Test(description = "NUMBER OF SLOTS field tests")
@@ -57,22 +62,22 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.empty"), siteData.getTestData("$.siteData.integrationCode.valid"))
-                .assertOnFieldFirstErrorMessage("• This field is required")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.requiredFieldErrorMessage"))
                 .assertSaveButtonIsDisabled()
                 .enterNumberOfSlots(siteData.getTestData("$.siteData.numberOfSlots.zero"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The number of slots should be in the range of 1 to 10000 slot")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.numberOfSlotsRangeErrorMessage"))
                 .enterNumberOfSlots(siteData.getTestData("$.siteData.numberOfSlots.outOfRangeLow"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The number of slots should be in the range of 1 to 10000 slot")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.numberOfSlotsRangeErrorMessage"))
                 .enterNumberOfSlots(siteData.getTestData("$.siteData.numberOfSlots.outOfRangeHigh"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The number of slots should be in the range of 1 to 10000 slot")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.numberOfSlotsRangeErrorMessage"))
                 .enterPrice(siteData.getTestData("$.siteData.numberOfSlots.nonNumericInput"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• This field is required");
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.requiredFieldErrorMessage"));
     }
 
     @Test(description = "INTEGRATION CODE field tests")
@@ -81,19 +86,19 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.empty"))
-                .assertOnFieldFirstErrorMessage("• This field is required")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.requiredFieldErrorMessage"))
                 .assertSaveButtonIsDisabled()
                 .enterIntegrationCode(siteData.getTestData("$.siteData.integrationCode.tooShort"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• The minimum length is 3 characters")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.integrationCodeMinLengthErrorMessage"))
                 .enterIntegrationCode(siteData.getTestData("$.siteData.integrationCode.withDisallowedSpecialCharacter"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter a valid format")
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.integrationCodeInvalidFormatErrorMessage"))
                 .enterIntegrationCode(siteData.getTestData("$.siteData.integrationCode.arabicInput"))
                 .assertSaveButtonIsDisabled()
-                .assertOnFieldFirstErrorMessage("• Please enter a valid format");
+                .assertOnFieldFirstErrorMessage(LeafSiteMessages.getTestData("$.integrationCodeInvalidFormatErrorMessage"));
     }
 
     @Test(description = "Verify that the Integration Code field ensures uniqueness when submitting the form")
@@ -103,16 +108,27 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
-                .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
+                .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + System.currentTimeMillis(), siteData.getTestData("$.siteData.names.validNameAr") + System.currentTimeMillis(), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .clickOnAddPolygonButton();
         new AddPolygonPage()
-                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name"), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
+                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name") + System.currentTimeMillis(), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
+                .clickOnSavePolygonButton()
+                .assertOnAddPolygonSuccessMessage(polygonMessages.getTestData("$.AddPolygonSuccessMessage"));
+        new AddSitePage()
+                .clickOnSaveButton();
+        new ParkingTreePage()
+                .clickOnAddParentSiteButton();
+        new AddSitePage()
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
+                .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn") + System.currentTimeMillis(), siteData.getTestData("$.siteData.names.validNameAr") + System.currentTimeMillis(), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
+                .clickOnAddPolygonButton();
+        new AddPolygonPage()
+                .fillPolygonForm(polygonData.getTestData("$.polygonData.polygon.name") + System.currentTimeMillis(), polygonData.getTestData("$.polygonData.polygon.latitudes[0]"), polygonData.getTestData("$.polygonData.polygon.latitudes[1]"), polygonData.getTestData("$.polygonData.polygon.latitudes[2]"), polygonData.getTestData("$.polygonData.polygon.longitudes[0]"), polygonData.getTestData("$.polygonData.polygon.longitudes[1]"), polygonData.getTestData("$.polygonData.polygon.longitudes[2]"))
                 .clickOnSavePolygonButton();
         new AddSitePage()
-                .enterIntegrationCode(siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
-                .assertSaveButtonIsEnabled()
-                .assertOnFieldUniquenessErrorMessage("The site name is already existed");
+                .clickOnSaveButton()
+                .assertOnFieldUniquenessErrorMessage(LeafSiteMessages.getTestData("$.integrationCodeUniquenessErrorMessage"));
     }
 
     @Test(description = "Attempt to add a leaf site without adding a polygon first")
@@ -121,10 +137,10 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentAndLeafSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"), siteData.getTestData("$.siteData.price.valid"), siteData.getTestData("$.siteData.numberOfSlots.valid"), siteData.getTestData("$.siteData.integrationCode.valid") + timeStamp)
                 .assertSaveButtonIsDisabled()
-                .assertOnAddPolygonWarningMessage("Polygon must be added before saving a leaf site");
+                .assertOnAddPolygonWarningMessage(LeafSiteMessages.getTestData("$.polygonRequiredWarningMessage"));
     }
 
     @Test(description = "Validate 'Save' button is disabled when switching to leaf site with filled add site fields")
@@ -133,17 +149,21 @@ public class AddLeafSiteTests {
         new ParkingTreePage()
                 .clickOnAddParentSiteButton();
         new AddSitePage()
-                .assertOnFormDisplay("Add Site")
+                .assertOnFormDisplay(LeafSiteMessages.getTestData("$.addSiteFormHeader"))
                 .fillParentSiteForm(siteData.getTestData("$.siteData.names.validNameEn"), siteData.getTestData("$.siteData.names.validNameAr"))
-                .leafToggleButton()
+                .leafToggle()
                 .assertSaveButtonIsDisabled();
     }
 
     @BeforeClass
     public void setup() {
-        siteData = new JsonFileManager("src/test/resources/AddLeafSitesData.json");
-        polygonData = new  JsonFileManager("src/test/resources/AddPolygonData.json");
-        System.out.println(".....ADD LEAF SITE CLASS STARTS.....");
+        siteData = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSitesData.json");
+        polygonData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonData.json");
+        LeafSiteMessages = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSiteMessages_" + System.getProperty("language") + ".json");
+        polygonMessages = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonMessages_" + System.getProperty("language") + ".json");
+        homePageMessages = new JsonFileManager("src/test/resources/HomePage_Data/HomePageMessages_" + System.getProperty("language") + ".json");
+        parkingTreeMessages = new JsonFileManager("src/test/resources/ParkingTreePage_Data/ParkingTreeMessages_" + System.getProperty("language") + ".json");
+        System.out.println(".....ADD PARENT SITE CLASS STARTS.....");
     }
 
     @BeforeMethod
@@ -151,10 +171,11 @@ public class AddLeafSiteTests {
         DriverFactory.InitializeDriver();
         new HomePage()
                 .navigateToHomePage(System.getProperty("baseUrl"))
-                .assertOnPageHeader("Welcome to Admin Portal")
+                .languageSelect(System.getProperty("language"))
+                .assertOnPageHeader(homePageMessages.getTestData("$.homePageHeader"))
                 .clickOnGetStared();
         new ParkingTreePage()
-                .assertOnMainParkingHeader("Admin Portal")
+                .assertOnMainParkingHeader(parkingTreeMessages.getTestData("$.parkingTreeHeader"))
                 .assertAddSiteButtonEnabled();
     }
 

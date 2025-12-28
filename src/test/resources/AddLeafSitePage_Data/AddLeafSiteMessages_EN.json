@@ -1,0 +1,11 @@
+{
+  "addSiteFormHeader": "Add Site",
+  "requiredFieldErrorMessage": "• This field is required",
+  "priceGreaterThanZeroErrorMessage": "• Price must be greater than 0",
+  "priceMaxLimitErrorMessage": "• Price cannot exceed 999.99",
+  "numberOfSlotsRangeErrorMessage": "• The number of slots should be in the range of 1 to 10000 slot",
+  "integrationCodeMinLengthErrorMessage": "• The minimum length is 3 characters",
+  "integrationCodeInvalidFormatErrorMessage": "• Please enter a valid format",
+  "integrationCodeUniquenessErrorMessage": "Integration Code Already Exists",
+  "polygonRequiredWarningMessage": "Polygon must be added before saving a leaf site"
+}

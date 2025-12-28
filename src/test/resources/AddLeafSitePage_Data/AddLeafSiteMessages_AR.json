@@ -1,0 +1,11 @@
+{
+  "addSiteFormHeader": "إضافة موقع",
+  "requiredFieldErrorMessage": "• هذا الحقل مطلوب",
+  "priceGreaterThanZeroErrorMessage": "• يجب أن يكون السعر أكبر من 0",
+  "priceMaxLimitErrorMessage": "• لا يمكن أن يتجاوز السعر 999.99",
+  "numberOfSlotsRangeErrorMessage": "• يجب أن يكون عدد الأماكن في النطاق من 1 إلى 10000 مكان",
+  "integrationCodeMinLengthErrorMessage": "• الحد الأدنى 3 أحرف",
+  "integrationCodeInvalidFormatErrorMessage": "• يرجى إدخال تنسيق صحيح",
+  "integrationCodeUniquenessErrorMessage": "كود الربط موجود بالفعل",
+  "polygonRequiredWarningMessage": "يجب إضافة مضلع قبل حفظ الموقع الفرعي"
+}
