@@ -1,6 +1,7 @@
 package POM.Tests.Parker;
 
 
+import POM.pages.ParkerLanguage;
 import POM.pages.ParkingTicketPage;
 import POM.pages.ReserveParkingSlotPage;
 import io.qameta.allure.Description;
@@ -61,17 +62,19 @@ public class ReserveParkingSlotTest {
                 .selectLeafSite(testData.getTestData("userIsAbleToSelectALeafSite.siteName"));
     }
 
-    @BeforeClass(description = "Initialize Json File Manager")
-    public void beforeClass() {
-
-        testData = new JsonFileManager("src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_" + System.getProperty("language") + ".json");
-    }
+//    @BeforeClass(description = "Initialize Json File Manager")
+//    public void beforeClass() {
+//
+//    }
 
     @BeforeMethod(description = "Setup")
     public void setup() {
         DriverFactory.InitializeDriver();
         new ReserveParkingSlotPage()
                 .navigate();
+        testData = new JsonFileManager("src/test/resources/JsonTestDataFiles/reservingParkingSlotTestDataFile_" + System.getProperty("language") + ".json");
+        new ParkerLanguage()
+                .changeLanguage(testData.getTestData("LanguageButtonLabel"));
     }
 
     @AfterMethod

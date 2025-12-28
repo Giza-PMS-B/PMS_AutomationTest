@@ -158,7 +158,7 @@ public class AddLeafSiteTests {
     @BeforeClass
     public void setup() {
         siteData = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSitesData.json");
-        polygonData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonData.json");
+        polygonData = new JsonFileManager("src/test/resources/AddPolygonPage_Data/addPolygonTestDataFile_" + System.getProperty("language") + ".json");
         LeafSiteMessages = new JsonFileManager("src/test/resources/AddLeafSitePage_Data/AddLeafSiteMessages_" + System.getProperty("language") + ".json");
         polygonMessages = new JsonFileManager("src/test/resources/AddPolygonPage_Data/AddPolygonMessages_" + System.getProperty("language") + ".json");
         homePageMessages = new JsonFileManager("src/test/resources/HomePage_Data/HomePageMessages_" + System.getProperty("language") + ".json");

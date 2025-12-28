@@ -5,18 +5,11 @@ import org.openqa.selenium.WebDriver;
 import utils.ElementActions;
 
 public class ParkerLanguage {
-    private By langButtonLocator = By.xpath("//app-language-switcher/button[@class='lang-switcher']");
-    private By reserveParkingSlotText = By.xpath("//div[@class='booking-card']/div[@class='booking-header']/h1");
+    private By langButtonLocator = By.xpath("//button[@class='lang-switcher']");
 
-    public void switchLanguage() {
-
-        String headerText = ElementActions.getText(reserveParkingSlotText).trim();
-
-        if (System.getProperty("language").equals("En") && !headerText.equalsIgnoreCase("Reserve Parking Slot")) {
-            ElementActions.clickElement(langButtonLocator);
-        }
-
-        else if (System.getProperty("language").equals("AR") && !headerText.equalsIgnoreCase("حجز موقف سيارات")) {
+    public void changeLanguage(String languageButtonLabel) {
+        String headerText = ElementActions.getElement(langButtonLocator).getText();
+        if (!headerText.equalsIgnoreCase(languageButtonLabel)) {
             ElementActions.clickElement(langButtonLocator);
         }
     }
