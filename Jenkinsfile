@@ -141,20 +141,90 @@ pipeline {
                         DISPLAY_NUM='${displayNum}'
                         VNC_DISPLAY='${vncDisplay}'
                         
-                        if pgrep -f "vncserver.*:\${DISPLAY_NUM}" > /dev/null; then
-                          echo "✅ VNC server already running on \${VNC_DISPLAY}"
+                        # Function to check if display is actually in use by a process
+                        check_display_active() {
+                          local num=\$1
+                          # Check if there's a process using this display
+                          if pgrep -f "vncserver.*:\${num}" > /dev/null 2>&1 || \
+                             pgrep -f "X.*:\${num}" > /dev/null 2>&1; then
+                            return 0  # Display is active
+                          fi
+                          # Check if socket file exists and is in use
+                          if [ -S "/tmp/.X11-unix/X\${num}" ]; then
+                            # Check if socket is actually connected (lsof might not be available, so use fuser or netstat)
+                            if command -v lsof > /dev/null 2>&1; then
+                              if lsof "/tmp/.X11-unix/X\${num}" > /dev/null 2>&1; then
+                                return 0  # Socket is in use
+                              fi
+                            elif command -v fuser > /dev/null 2>&1; then
+                              if fuser "/tmp/.X11-unix/X\${num}" > /dev/null 2>&1; then
+                                return 0  # Socket is in use
+                              fi
+                            else
+                              # If we can't check, assume it's in use if file exists
+                              return 0
+                            fi
+                          fi
+                          return 1  # Display is not active
+                        }
+                        
+                        # Check if display is actually running
+                        if check_display_active "\${DISPLAY_NUM}"; then
+                          echo "✅ Display \${VNC_DISPLAY} is already active (X11/VNC server running)"
                         else
                           echo "🚀 Starting VNC server on \${VNC_DISPLAY}..."
-                          # Kill any existing VNC on this display first
+                          
+                          # Clean up stale lock files if display is not actually in use
+                          echo "Cleaning up stale lock files for display \${DISPLAY_NUM}..."
+                          rm -f "/tmp/.X\${DISPLAY_NUM}-lock" 2>/dev/null || true
+                          # Only remove socket if it's not in use
+                          if [ -S "/tmp/.X11-unix/X\${DISPLAY_NUM}" ]; then
+                            if ! check_display_active "\${DISPLAY_NUM}"; then
+                              echo "Removing stale socket file..."
+                              rm -f "/tmp/.X11-unix/X\${DISPLAY_NUM}" 2>/dev/null || true
+                            else
+                              echo "Socket file is in use, keeping it"
+                            fi
+                          fi
+                          
+                          # Try to kill any existing VNC on this display (ignore errors)
+                          echo "Attempting to stop any existing VNC server on \${VNC_DISPLAY}..."
                           vncserver -kill \${VNC_DISPLAY} 2>/dev/null || true
-                          # Start VNC server
-                          vncserver \${VNC_DISPLAY} -geometry 1920x1080 -depth 24 -localhost no
-                          echo "✅ VNC server started successfully"
+                          
+                          # Wait a moment for cleanup
+                          sleep 2
+                          
+                          # Start VNC server (capture output to handle warnings)
+                          echo "Starting VNC server..."
+                          VNC_OUTPUT=\$(vncserver \${VNC_DISPLAY} -geometry 1920x1080 -depth 24 -localhost no 2>&1)
+                          VNC_EXIT_CODE=\$?
+                          
+                          if [ \$VNC_EXIT_CODE -eq 0 ]; then
+                            echo "✅ VNC server started successfully"
+                          else
+                            echo "⚠️  VNC server start returned exit code: \${VNC_EXIT_CODE}"
+                            echo "Output: \${VNC_OUTPUT}"
+                            echo "Checking if display is now active..."
+                            sleep 2
+                            if check_display_active "\${DISPLAY_NUM}"; then
+                              echo "✅ Display \${VNC_DISPLAY} is now active (VNC server is running despite error)"
+                            else
+                              echo "❌ ERROR: Failed to start VNC server and display is not active"
+                              echo ""
+                              echo "Troubleshooting:"
+                              echo "  1. Check if another X11 server is using display \${VNC_DISPLAY}"
+                              echo "  2. Manually clean lock files (requires sudo if owned by another user):"
+                              echo "     sudo rm -f /tmp/.X\${DISPLAY_NUM}-lock /tmp/.X11-unix/X\${DISPLAY_NUM}"
+                              echo "  3. Try a different display number (e.g., :2, :3)"
+                              echo "  4. Check VNC server logs for details"
+                              exit 1
+                            fi
+                          fi
                         fi
                         
                         # Verify VNC is running
                         sleep 2
-                        if pgrep -f "vncserver.*:\${DISPLAY_NUM}" > /dev/null; then
+                        if check_display_active "\${DISPLAY_NUM}"; then
                           VNC_PORT=\$((5900 + \${DISPLAY_NUM}))
                           VM_IP=\$(hostname -I | awk '{print \$1}')
                           echo ""
