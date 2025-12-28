@@ -16,7 +16,7 @@ COPY src ./src
 RUN mvn clean compile -B
 
 # Runtime stage
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:21-jdk-jammy
 
 WORKDIR /app
 
