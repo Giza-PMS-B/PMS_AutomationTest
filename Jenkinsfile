@@ -65,7 +65,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh """
-                  docker build -t ${BUILD_IMAGE} .
+                  docker build --no-cache -t ${BUILD_IMAGE} .
                   docker tag ${BUILD_IMAGE} ${LATEST_IMAGE}
                 """
             }
