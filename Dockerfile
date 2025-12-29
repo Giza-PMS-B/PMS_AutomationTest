@@ -10,9 +10,11 @@ COPY pom.xml .
 RUN mvn dependency:go-offline -B
 
 # Copy source code
+# Note: This COPY will invalidate cache if any file in src/ changes
 COPY src ./src
 
 # Build project (compile, don't run tests yet)
+# mvn clean ensures no stale compiled classes interfere
 RUN mvn clean compile -B
 
 # Runtime stage
@@ -139,6 +141,10 @@ CMD echo "=== Running tests with language=EN ===" && \
     -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
     -Dlanguage=EN; \
     EN_EXIT_CODE=$?; \
+    echo "=== Saving EN test results ===" && \
+    mkdir -p /app/reports/en-results && \
+    cp -r /app/target/allure-results/* /app/reports/en-results/ 2>/dev/null || true && \
+    cp -r /app/target/surefire-reports /app/reports/en-results/ 2>/dev/null || true && \
     echo "=== Running tests with Language=AR ===" && \
     mvn clean test -B \
     -Dbrowser=${browser:-chrome} \
@@ -148,8 +154,16 @@ CMD echo "=== Running tests with language=EN ===" && \
     -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
     -DLanguage=AR; \
     AR_EXIT_CODE=$?; \
-    mkdir -p /app/reports && \
-    cp -r /app/target/allure-results /app/reports/ 2>/dev/null || true && \
+    echo "=== Saving AR test results ===" && \
+    mkdir -p /app/reports/ar-results && \
+    cp -r /app/target/allure-results/* /app/reports/ar-results/ 2>/dev/null || true && \
+    cp -r /app/target/surefire-reports /app/reports/ar-results/ 2>/dev/null || true && \
+    echo "=== Merging test results ===" && \
+    mkdir -p /app/reports/allure-results && \
+    cp -r /app/reports/en-results/* /app/reports/allure-results/ 2>/dev/null || true && \
+    cp -r /app/reports/ar-results/* /app/reports/allure-results/ 2>/dev/null || true && \
+    echo "=== Generating combined Allure report ===" && \
+    (cd /app && mvn allure:report -B -Dallure.results.directory=reports/allure-results 2>/dev/null || echo "⚠️ Could not generate combined report") && \
     cp -r /app/target/allure-report /app/reports/ 2>/dev/null || true && \
     if [ $EN_EXIT_CODE -ne 0 ] || [ $AR_EXIT_CODE -ne 0 ]; then \
         echo "❌ Test execution failed: EN exit code=$EN_EXIT_CODE, AR exit code=$AR_EXIT_CODE"; \
