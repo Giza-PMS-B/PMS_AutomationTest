@@ -28,6 +28,13 @@ public class DriverFactory {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.setExperimentalOption("prefs", prefs);
+                // Docker/container-specific arguments (required for running in containers)
+                chromeOptions.addArguments("--no-sandbox");
+                chromeOptions.addArguments("--disable-dev-shm-usage");
+                chromeOptions.addArguments("--disable-gpu");
+                chromeOptions.addArguments("--disable-software-rasterizer");
+                chromeOptions.addArguments("--disable-extensions");
+                chromeOptions.addArguments("--remote-debugging-port=9222");
                 if (headless) chromeOptions.addArguments("--headless=new");
                 driver = new ChromeDriver(chromeOptions);
                 break;
