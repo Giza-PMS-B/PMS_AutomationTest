@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # Script to wait for test execution to complete in standalone Docker Compose
 # Usage: wait-for-test-execution-standalone.sh <CONTAINER_NAME>
 
@@ -18,12 +16,12 @@ while [ $ELAPSED -lt $MAX_WAIT ]; do
     echo "✅ Container ${CONTAINER_NAME} has stopped with exit code: ${EXIT_CODE}"
     exit $EXIT_CODE
   fi
-  
+
   # Show progress every 30 seconds
   if [ $((ELAPSED % 30)) -eq 0 ]; then
     echo "Test still running... (${ELAPSED}s elapsed)"
   fi
-  
+
   sleep $SLEEP_INTERVAL
   ELAPSED=$((ELAPSED + SLEEP_INTERVAL))
 done
@@ -31,3 +29,4 @@ done
 echo "⚠️ Test execution timeout after ${MAX_WAIT} seconds"
 docker ps -a --filter "name=${CONTAINER_NAME}" --format "table {{.Names}}\t{{.Status}}\t{{.State}}"
 exit 1
+"wait-for-test-execution.sh" 33L, 1092B  
