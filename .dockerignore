@@ -1,0 +1,27 @@
+# Ignore build artifacts
+target/
+*.class
+
+# Ignore IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore git files (optional - uncomment if you don't need git history in image)
+# .git/
+# .gitignore
+
+# Ignore test reports (they'll be generated in container)
+test-reports/
+*.log
+
+# Ignore Docker files themselves
+Dockerfile*
+docker-compose*.yml
+.dockerignore
