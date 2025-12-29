@@ -2,7 +2,7 @@
   "LanguageButtonLabel": "العربية",
   "reserveParkingSlotText": "Reserve Parking Slot",
   "parkingSlotReservation": {
-    "siteName": "the",
+    "siteName": "INTCODETEST",
     "plateNumber": "123ADF",
     "phoneNumber": "0533333333",
     "hours": "12",
@@ -14,6 +14,6 @@
     "hours": " "
   },
   "userIsAbleToSelectALeafSite": {
-    "siteName": "the"
+    "siteName": "intcodetest"
   }
 }
