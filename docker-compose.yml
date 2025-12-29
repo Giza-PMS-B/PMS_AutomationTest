@@ -8,7 +8,7 @@ services:
     environment:
       - browser=chrome
       - headless=true
-      - windowMaximize=true
+      - windowMaximize=false
       # baseUrl: Set from BASE_URL env var if provided, otherwise empty (Dockerfile will use properties file default)
       - baseUrl=${BASE_URL:-}
       - waitTimeOutSeconds=30

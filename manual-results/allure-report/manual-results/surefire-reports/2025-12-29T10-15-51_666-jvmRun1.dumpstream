@@ -1,0 +1,69 @@
+# Created at 2025-12-29T10:24:50.169
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Scanning for projects...'.
+
+# Created at 2025-12-29T10:24:50.171
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] '.
+
+# Created at 2025-12-29T10:24:50.171
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m-----------------< [0;36mcom.gizaSystems:PMS_AutomationTest[0;1m >-----------------[m'.
+
+# Created at 2025-12-29T10:24:50.172
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1mBuilding PMS_AutomationTest 1.0-SNAPSHOT[m'.
+
+# Created at 2025-12-29T10:24:50.176
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m'.
+
+# Created at 2025-12-29T10:24:50.177
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] '.
+
+# Created at 2025-12-29T10:24:57.678
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m--- [0;32mallure-maven:2.17.0:report[m [1m(default-cli)[m @ [36mPMS_AutomationTest[0;1m ---[m'.
+
+# Created at 2025-12-29T10:24:57.878
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Rendering content with [1morg.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin[m'.
+
+# Created at 2025-12-29T10:24:57.878
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Allure installation directory /app/.allure'.
+
+# Created at 2025-12-29T10:24:57.958
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Try to finding out allure 2.31.0'.
+
+# Created at 2025-12-29T10:24:57.958
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Generate Allure report (report) with version 2.31.0'.
+
+# Created at 2025-12-29T10:24:57.959
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Generate Allure report to /app/target/allure-report'.
+
+# Created at 2025-12-29T10:24:57.977
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Found results directory /app/target/allure-results'.
+
+# Created at 2025-12-29T10:24:59.175
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Can't find information about categories'.
+
+# Created at 2025-12-29T10:25:14.771
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Generate report to /app/target/allure-report'.
+
+# Created at 2025-12-29T10:25:14.859
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Report successfully generated to /app/target/allure-report'.
+
+# Created at 2025-12-29T10:25:16.661
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Report generated successfully.'.
+
+# Created at 2025-12-29T10:25:16.662
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m------------------------------------------------------------------------[m'.
+
+# Created at 2025-12-29T10:25:16.662
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1;32mBUILD SUCCESS[m'.
+
+# Created at 2025-12-29T10:25:16.663
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m------------------------------------------------------------------------[m'.
+
+# Created at 2025-12-29T10:25:16.663
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Total time:  27.196 s'.
+
+# Created at 2025-12-29T10:25:16.665
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] Finished at: 2025-12-29T10:25:16Z'.
+
+# Created at 2025-12-29T10:25:16.761
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '[[1;34mINFO[m] [1m------------------------------------------------------------------------[m'.
+

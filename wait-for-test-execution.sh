@@ -94,9 +94,9 @@ if [ $ELAPSED -ge $MAX_WAIT ]; then
 fi
 
 # Final attempt to capture container ID if not already captured
-if [ ! -f "$CONTAINER_ID_FILE" ] || [ -z "$(cat "$CONTAINER_ID_FILE" 2>/dev/null)" ]; then
-  FINAL_CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1)
-  if [ -n "$FINAL_CONTAINER_ID" ]; then
+if [ ! -f "$CONTAINER_ID_FILE" ] || [ -z "$(cat "$CONTAINER_ID_FILE" 2>/dev/null | tr -d ' \n\r\t')" ]; then
+  FINAL_CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1 | tr -d ' \n\r\t')
+  if [ -n "$FINAL_CONTAINER_ID" ] && [ ${#FINAL_CONTAINER_ID} -ge 12 ]; then
     echo "$FINAL_CONTAINER_ID" > "$CONTAINER_ID_FILE"
     echo "Final container ID captured: $FINAL_CONTAINER_ID"
   fi
@@ -106,10 +106,21 @@ echo "✅ Test execution finished in ${ELAPSED} seconds"
 
 # Check container exit code if container ID is available
 EXIT_CODE=""
+CONTAINER_ID=""
 if [ -f "$CONTAINER_ID_FILE" ]; then
-  CONTAINER_ID=$(cat "$CONTAINER_ID_FILE" 2>/dev/null | tr -d '\n' | tr -d ' ')
-  if [ -n "$CONTAINER_ID" ]; then
-    echo "Container ID saved to: $CONTAINER_ID_FILE"
+  # Read container ID and clean it up
+  CONTAINER_ID=$(cat "$CONTAINER_ID_FILE" 2>/dev/null | head -1 | sed 's/[^a-f0-9]//g' | grep -E '^[a-f0-9]{12,64}$' || echo "")
+  
+  # If still empty, try to get it from Docker directly
+  if [ -z "$CONTAINER_ID" ]; then
+    CONTAINER_ID=$(docker ps -a --filter "name=${SERVICE_FULL_NAME}" --format "{{.ID}}" | head -1 | tr -d ' \n\r\t')
+    if [ -n "$CONTAINER_ID" ] && [ ${#CONTAINER_ID} -ge 12 ]; then
+      echo "$CONTAINER_ID" > "$CONTAINER_ID_FILE"
+    fi
+  fi
+  
+  if [ -n "$CONTAINER_ID" ] && [ ${#CONTAINER_ID} -ge 12 ]; then
+    echo "Container ID: ${CONTAINER_ID} (saved to: $CONTAINER_ID_FILE)"
     # Try to get exit code safely - try multiple methods
     EXIT_CODE=$(docker inspect "$CONTAINER_ID" --format='{{.State.ExitCode}}' 2>/dev/null || echo "")
     
@@ -123,8 +134,14 @@ if [ -f "$CONTAINER_ID_FILE" ]; then
       # Validate it's a number
       if [[ "$EXIT_CODE" =~ ^-?[0-9]+$ ]]; then
         echo "Container ${CONTAINER_ID} exited with code: ${EXIT_CODE}"
-        # Exit with container's exit code (0 = success, non-zero = failure)
-        exit $EXIT_CODE
+        if [ "$EXIT_CODE" -eq 0 ]; then
+          echo "✅ Tests completed successfully"
+        else
+          echo "⚠️ Tests completed with failures (exit code: ${EXIT_CODE})"
+        fi
+        echo "Proceeding to next stage to check test results..."
+        # Always exit 0 to proceed to next stage regardless of test results
+        exit 0
       else
         echo "⚠️ Invalid exit code format: '${EXIT_CODE}', will check service status instead"
         EXIT_CODE=""
@@ -141,12 +158,14 @@ if [ -z "$EXIT_CODE" ]; then
   SERVICE_STATUS=$(docker service ps ${SERVICE_FULL_NAME} --format "{{.CurrentState}}" --no-trunc 2>/dev/null | head -1 || echo "")
   if echo "$SERVICE_STATUS" | grep -qiE "Failed|Error"; then
     echo "⚠️ Service status indicates failure: ${SERVICE_STATUS}"
-    exit 1
+    echo "Proceeding to next stage to check test results..."
+    exit 0
   elif echo "$SERVICE_STATUS" | grep -qiE "Complete|Shutdown"; then
-    echo "✅ Service completed successfully: ${SERVICE_STATUS}"
+    echo "✅ Service completed: ${SERVICE_STATUS}"
+    echo "Proceeding to next stage to check test results..."
     exit 0
   else
-    echo "⚠️ Could not determine final status, assuming success to allow pipeline to continue"
+    echo "⚠️ Could not determine final status, proceeding to next stage"
     echo "   (Check test results in next stage for actual test outcomes)"
     exit 0
   fi
