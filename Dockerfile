@@ -128,15 +128,34 @@ WORKDIR /app
 
 # Run tests with Maven, using environment variables for configuration
 # baseUrl defaults to value in enviroment.properties if not provided via environment variable
+# Run tests twice: once with language=EN and once with Language=AR
 # Copy results to volume mounts after tests complete (even if tests fail)
-CMD mvn clean test -B \
+CMD echo "=== Running tests with language=EN ===" && \
+    mvn clean test -B \
     -Dbrowser=${browser:-chrome} \
     -Dheadless=${headless:-true} \
     -DwindowMaximize=${windowMaximize:-true} \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
-    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-30}; \
-    TEST_EXIT_CODE=$?; \
+    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
+    -Dlanguage=EN; \
+    EN_EXIT_CODE=$?; \
+    echo "=== Running tests with Language=AR ===" && \
+    mvn clean test -B \
+    -Dbrowser=${browser:-chrome} \
+    -Dheadless=${headless:-true} \
+    -DwindowMaximize=${windowMaximize:-true} \
+    `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
+    -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
+    -DLanguage=AR; \
+    AR_EXIT_CODE=$?; \
     mkdir -p /app/reports && \
     cp -r /app/target/allure-results /app/reports/ 2>/dev/null || true && \
     cp -r /app/target/allure-report /app/reports/ 2>/dev/null || true && \
-    exit $TEST_EXIT_CODE
+    if [ $EN_EXIT_CODE -ne 0 ] || [ $AR_EXIT_CODE -ne 0 ]; then \
+        echo "❌ Test execution failed: EN exit code=$EN_EXIT_CODE, AR exit code=$AR_EXIT_CODE"; \
+        exit 1; \
+    else \
+        echo "✅ All tests completed successfully"; \
+        exit 0; \
+    fi
+
