@@ -2,7 +2,7 @@
   "LanguageButtonLabel": "English",
   "reserveParkingSlotText": "حجز موقف سيارات",
   "parkingSlotReservation": {
-    "siteName": "وقوف1",
+    "siteName": "تيست كود",
     "plateNumber": "123ADF",
     "phoneNumber": "0526938578",
     "hours": "١",
@@ -14,6 +14,6 @@
     "hours": " "
   },
   "userIsAbleToSelectALeafSite": {
-    "siteName": "وقوف1"
+    "siteName": "تيست كود"
   }
 }

@@ -8,7 +8,8 @@ import org.testng.annotations.*;
 import utils.DriverFactory;
 import utils.JsonFileManager;
 
-@Feature("Admin Portal – Add Polygon")
+@Feature("Parking Sites Management")
+@Story("Admin Portal – Add Polygon")
 public class AddPolygonTest {
     JsonFileManager testData;
 
