@@ -137,6 +137,7 @@ CMD echo "=== Running tests with language=EN ===" && \
     -Dbrowser=${browser:-chrome} \
     -Dheadless=${headless:-true} \
     -DwindowMaximize=${windowMaximize:-true} \
+    `[ -n "$windowSize" ] && echo "-DwindowSize=$windowSize"` \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
     -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
     -Dlanguage=EN; \
@@ -150,6 +151,7 @@ CMD echo "=== Running tests with language=EN ===" && \
     -Dbrowser=${browser:-chrome} \
     -Dheadless=${headless:-true} \
     -DwindowMaximize=${windowMaximize:-true} \
+    `[ -n "$windowSize" ] && echo "-DwindowSize=$windowSize"` \
     `[ -n "$baseUrl" ] && echo "-DbaseUrl=$baseUrl"` \
     -DwaitTimeOutSeconds=${waitTimeOutSeconds:-80} \
     -DLanguage=AR; \

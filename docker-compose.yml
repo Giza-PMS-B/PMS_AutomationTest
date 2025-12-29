@@ -8,7 +8,11 @@ services:
     environment:
       - browser=chrome
       - headless=true
-      - windowMaximize=false
+      - windowMaximize=true
+      # windowSize: Set from WINDOW_SIZE env var if provided, otherwise uses default 1920x1080
+      # Format: "1920x1080" or "1920,1080"
+      # Note: windowSize is ignored if windowMaximize=true
+      - windowSize=${WINDOW_SIZE:-}
       # baseUrl: Set from BASE_URL env var if provided, otherwise empty (Dockerfile will use properties file default)
       - baseUrl=${BASE_URL:-}
       - waitTimeOutSeconds=30
@@ -35,3 +39,4 @@ networks:
 volumes:
   test-results:
   test-reports:
+

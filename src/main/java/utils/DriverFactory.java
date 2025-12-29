@@ -74,10 +74,22 @@ public class DriverFactory {
         }
         
         // Set window size programmatically (works for all browsers, overrides command line args if needed)
-        if (!maximizeWindow) {
-            driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
+        if (maximizeWindow) {
+            try {
+                driver.manage().window().maximize();
+                // Verify maximize worked, especially important in headless mode
+                Dimension actualSize = driver.manage().window().getSize();
+                // If maximize didn't work (size is still small), set a large size manually
+                if (actualSize.getWidth() < 1024 || actualSize.getHeight() < 768) {
+                    System.out.println("Maximize may not have worked in headless mode, setting large window size: " + windowWidth + "x" + windowHeight);
+                    driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
+                }
+            } catch (Exception e) {
+                System.out.println("Failed to maximize window, using specified size: " + windowWidth + "x" + windowHeight);
+                driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
+            }
         } else {
-            driver.manage().window().maximize();
+            driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
         }
     }
 
