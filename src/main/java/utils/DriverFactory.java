@@ -41,6 +41,20 @@ public class DriverFactory {
             }
         }
         
+        // For maximize in headless mode, use a large explicit size instead of maximize()
+        // In headless mode, maximize() doesn't work reliably, so we use explicit large size
+        if (maximizeWindow && headless) {
+            // Use a very large size for headless mode to ensure all elements are visible
+            // Minimum 1920x1080, but prefer larger if specified
+            windowWidth = Math.max(windowWidth, 1920);
+            windowHeight = Math.max(windowHeight, 1080);
+            System.out.println("Headless mode with maximize: Using explicit large window size: " + windowWidth + "x" + windowHeight);
+        } else if (headless && !maximizeWindow) {
+            // Even without maximize, ensure headless mode has reasonable size
+            windowWidth = Math.max(windowWidth, 1280);
+            windowHeight = Math.max(windowHeight, 720);
+        }
+        
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("profile.managed_default_content_settings.images", 2); // block images
         prefs.put("profile.managed_default_content_settings.ads", 2);    // block ads
@@ -48,24 +62,42 @@ public class DriverFactory {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.setExperimentalOption("prefs", prefs);
-                if (headless) chromeOptions.addArguments("--headless=new");
-                chromeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                if (headless) {
+                    chromeOptions.addArguments("--headless=new");
+                    // For headless Chrome, ensure large viewport
+                    chromeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                    chromeOptions.addArguments("--disable-gpu");
+                    chromeOptions.addArguments("--no-sandbox");
+                } else {
+                    chromeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                }
                 driver = new ChromeDriver(chromeOptions);
                 break;
 
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
-                if (headless) firefoxOptions.addArguments("--headless");
-                firefoxOptions.addArguments("--width=" + windowWidth);
-                firefoxOptions.addArguments("--height=" + windowHeight);
+                if (headless) {
+                    firefoxOptions.addArguments("--headless");
+                    firefoxOptions.addArguments("--width=" + windowWidth);
+                    firefoxOptions.addArguments("--height=" + windowHeight);
+                } else {
+                    firefoxOptions.addArguments("--width=" + windowWidth);
+                    firefoxOptions.addArguments("--height=" + windowHeight);
+                }
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
 
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.setExperimentalOption("prefs", prefs);
-                if (headless) edgeOptions.addArguments("--headless=new");
-                edgeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                if (headless) {
+                    edgeOptions.addArguments("--headless=new");
+                    edgeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                    edgeOptions.addArguments("--disable-gpu");
+                    edgeOptions.addArguments("--no-sandbox");
+                } else {
+                    edgeOptions.addArguments("--window-size=" + windowWidth + "," + windowHeight);
+                }
                 driver = new EdgeDriver(edgeOptions);
                 break;
 
@@ -73,23 +105,22 @@ public class DriverFactory {
                 throw new IllegalArgumentException("Browser not supported: " + browser);
         }
         
-        // Set window size programmatically (works for all browsers, overrides command line args if needed)
-        if (maximizeWindow) {
+        // Set window size programmatically (works for all browsers, ensures size is correct)
+        // In headless mode with maximize, we already set a large size, but verify it's applied
+        if (maximizeWindow && !headless) {
+            // Only try maximize() in non-headless mode
             try {
                 driver.manage().window().maximize();
-                // Verify maximize worked, especially important in headless mode
-                Dimension actualSize = driver.manage().window().getSize();
-                // If maximize didn't work (size is still small), set a large size manually
-                if (actualSize.getWidth() < 1024 || actualSize.getHeight() < 768) {
-                    System.out.println("Maximize may not have worked in headless mode, setting large window size: " + windowWidth + "x" + windowHeight);
-                    driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
-                }
+                System.out.println("Window maximized successfully");
             } catch (Exception e) {
                 System.out.println("Failed to maximize window, using specified size: " + windowWidth + "x" + windowHeight);
                 driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
             }
         } else {
+            // For headless mode or when not maximizing, set explicit size
             driver.manage().window().setSize(new Dimension(windowWidth, windowHeight));
+            Dimension actualSize = driver.manage().window().getSize();
+            System.out.println("Window size set to: " + actualSize.getWidth() + "x" + actualSize.getHeight());
         }
     }
 
